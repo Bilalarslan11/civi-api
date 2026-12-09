@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { igdbRequest } from "../../../lib/igdb";
+import snapshot from "../../../rankings/current.json";
 
 const M = 500;
 const C = 82;
@@ -30,6 +31,7 @@ interface TopGameSpec {
   rank: number;
   title: string;
   search: string;
+  slug?: string;
   score: number;
   year?: number;
 }
@@ -42,11 +44,11 @@ type RankedGame = BaseGame & {
   usedRating: "total_rating" | "rating" | "none";
 };
 
-const TOP_GAMES: TopGameSpec[] = [
+const LEGACY_GAMES: TopGameSpec[] = [
   { rank: 1, title: "Red Dead Redemption 2", search: "Red Dead Redemption 2", score: 83, year: 2018 },
   { rank: 2, title: "The Legend of Zelda: Breath of the Wild", search: "The Legend of Zelda: Breath of the Wild", score: 78, year: 2017 },
   { rank: 3, title: "Elden Ring", search: "Elden Ring", score: 73.875, year: 2022 },
-  { rank: 4, title: "Baldur's Gate 3", search: "Baldur's Gate 3", score: 65.625, year: 2023 },
+  { rank: 4, title: "Baldur's Gate 3", slug: "baldurs-gate-iii", search: "Baldur's Gate 3", score: 65.625, year: 2023 },
   { rank: 5, title: "The Witcher 3: Wild Hunt", search: "The Witcher 3: Wild Hunt", score: 58.625, year: 2015 },
   { rank: 6, title: "Portal 2", search: "Portal 2", score: 56.875, year: 2011 },
   { rank: 7, title: "Persona 5 Royal", search: "Persona 5 Royal", score: 54.75, year: 2019 },
@@ -57,7 +59,7 @@ const TOP_GAMES: TopGameSpec[] = [
   { rank: 12, title: "The Legend of Zelda: Ocarina of Time", search: "The Legend of Zelda: Ocarina of Time", score: 45.5, year: 2026 },
   { rank: 13, title: "Bloodborne", search: "Bloodborne", score: 44.375, year: 2015 },
   { rank: 14, title: "Hollow Knight", search: "Hollow Knight", score: 43.75, year: 2017 },
-  { rank: 15, title: "Final Fantasy VI", search: "Final Fantasy VI", score: 43.125, year: 1994 },
+  { rank: 15, title: "Final Fantasy VI", slug: "final-fantasy-iii--7", search: "Final Fantasy VI", score: 43.125, year: 1994 },
   { rank: 16, title: "Hades", search: "Hades", score: 43, year: 2020 },
   { rank: 17, title: "Super Mario Odyssey", search: "Super Mario Odyssey", score: 42.25, year: 2017 },
   { rank: 18, title: "The Elder Scrolls V: Skyrim", search: "The Elder Scrolls V: Skyrim", score: 40.5, year: 2011 },
@@ -96,7 +98,7 @@ const TOP_GAMES: TopGameSpec[] = [
   { rank: 51, title: "Dark Souls III", search: "Dark Souls III", score: 26, year: 2016 },
   { rank: 52, title: "Resident Evil 2", search: "Resident Evil 2", score: 25.375, year: 2019 },
   { rank: 53, title: "BioShock", search: "BioShock", score: 25.125, year: 2007 },
-  { rank: 54, title: "Minecraft", search: "Minecraft", score: 24.875, year: 2011 },
+  { rank: 54, title: "Minecraft", slug: "minecraft-java-edition", search: "Minecraft", score: 24.875, year: 2011 },
   { rank: 55, title: "Stardew Valley", search: "Stardew Valley", score: 24.5, year: 2016 },
   { rank: 56, title: "Final Fantasy VII Rebirth", search: "Final Fantasy VII Rebirth", score: 24.375, year: 2024 },
   { rank: 57, title: "Outer Wilds", search: "Outer Wilds", score: 24.375, year: 2019 },
@@ -109,7 +111,7 @@ const TOP_GAMES: TopGameSpec[] = [
   { rank: 64, title: "Final Fantasy XIV Online: A Realm Reborn", search: "Final Fantasy XIV Online: A Realm Reborn", score: 21.125, year: 2013 },
   { rank: 65, title: "ULTRAKILL", search: "ULTRAKILL", score: 20.875, year: 2020 },
   { rank: 66, title: "Yakuza 0", search: "Yakuza 0", score: 20.75, year: 2015 },
-  { rank: 67, title: "Final Fantasy VII", search: "Final Fantasy VII", score: 20.375, year: 1997 },
+  { rank: 67, title: "Final Fantasy VII", slug: "final-fantasy-vii", search: "Final Fantasy VII", score: 20.375, year: 1997 },
   { rank: 68, title: "Return of the Obra Dinn", search: "Return of the Obra Dinn", score: 20.375, year: 2018 },
   { rank: 69, title: "Metal Gear Solid", search: "Metal Gear Solid", score: 20.25, year: 1998 },
   { rank: 70, title: "Umineko When They Cry", search: "Umineko When They Cry", score: 20.125 },
@@ -130,20 +132,24 @@ const TOP_GAMES: TopGameSpec[] = [
   { rank: 85, title: "Deus Ex", search: "Deus Ex", score: 17.25, year: 2000 },
   { rank: 86, title: "Paper Mario: The Thousand-Year Door", search: "Paper Mario: The Thousand-Year Door", score: 17, year: 2004 },
   { rank: 87, title: "Forza Horizon 5", search: "Forza Horizon 5", score: 16.75, year: 2021 },
-  { rank: 88, title: "Deltarune", search: "Deltarune", score: 16.625, year: 2018 },
+  { rank: 88, title: "Deltarune", search: "Deltarune", score: 16.625, year: 2025 },
   { rank: 89, title: "Pokémon Red / Blue / Yellow", search: "Pokemon Red Version", score: 16.375, year: 1996 },
   { rank: 90, title: "Kingdom Come: Deliverance II", search: "Kingdom Come: Deliverance II", score: 16, year: 2025 },
   { rank: 91, title: "Super Mario Bros. 3", search: "Super Mario Bros. 3", score: 15.875, year: 1988 },
-  { rank: 92, title: "Super Mario 64", search: "Super Mario 64", score: 15.625, year: 1996 },
+  { rank: 92, title: "Super Mario 64", slug: "super-mario-64", search: "Super Mario 64", score: 15.625, year: 1996 },
   { rank: 93, title: "Counter-Strike", search: "Counter-Strike", score: 15.25, year: 2000 },
   { rank: 94, title: "Satisfactory", search: "Satisfactory", score: 14.625, year: 2024 },
   { rank: 95, title: "Ori and the Will of the Wisps", search: "Ori and the Will of the Wisps", score: 14.125, year: 2020 },
   { rank: 96, title: "Mina the Hollower", search: "Mina the Hollower", score: 14.125, year: 2026 },
-  { rank: 97, title: "Journey", search: "Journey", score: 14, year: 2012 },
+  { rank: 97, title: "Journey", slug: "journey", search: "Journey", score: 14, year: 2012 },
   { rank: 98, title: "Grand Theft Auto: San Andreas", search: "Grand Theft Auto: San Andreas", score: 13.875, year: 2004 },
   { rank: 99, title: "Factorio", search: "Factorio", score: 13.875, year: 2020 },
   { rank: 100, title: "GoldenEye 007", search: "GoldenEye 007", score: 13.25, year: 1997 },
 ];
+
+type PublishedGame = Pick<TopGameSpec, "rank" | "title" | "year" | "score"> & { id: number };
+const published = (snapshot as { results: PublishedGame[] } | null)?.results.slice(0, 100);
+const fields = "fields id,name,first_release_date,version_parent,total_rating,total_rating_count,rating,rating_count,cover.url;";
 
 let cache: { games: RankedGame[]; missing: string[]; expiresAt: number } | null = null;
 
@@ -200,7 +206,7 @@ function getCandidateScore(spec: TopGameSpec, game: BaseGame): number {
   return score;
 }
 
-function toRankedGame(spec: TopGameSpec, game: BaseGame): RankedGame {
+function toRankedGame(spec: Pick<TopGameSpec, "rank" | "score">, game: BaseGame): RankedGame {
   const hasTotalRating =
     typeof game.total_rating === "number" &&
     typeof game.total_rating_count === "number";
@@ -243,23 +249,45 @@ async function resolveTopGames(): Promise<{
   games: RankedGame[];
   missing: string[];
 }> {
+  if (published) {
+    const ids = published.map(game => game.id);
+    const rows = await igdbRequest("games", [
+      fields, "where id = (" + ids.join(",") + ");", "limit 100;",
+    ].join("\n")) as BaseGame[];
+    const byId = new Map(rows.map(game => [game.id, game]));
+    const games = published.map(spec => {
+      const game = byId.get(spec.id);
+      if (!game || game.version_parent != null || getReleaseYear(game) !== spec.year) {
+        throw new Error("IGDB identity mismatch for " + spec.title);
+      }
+      if (/umineko.*saku/i.test(game.name)) {
+        throw new Error("Unrelated Umineko collection");
+      }
+      return toRankedGame(spec, game);
+    });
+    return { games, missing: [] };
+  }
+
   const resolved = new Map<number, RankedGame>();
   const missing: string[] = [];
 
-  for (let start = 0; start < TOP_GAMES.length; start += SEARCH_BATCH_SIZE) {
-    const batch = TOP_GAMES.slice(start, start + SEARCH_BATCH_SIZE);
+  for (let start = 0; start < LEGACY_GAMES.length; start += SEARCH_BATCH_SIZE) {
+    const batch = LEGACY_GAMES.slice(start, start + SEARCH_BATCH_SIZE);
 
     const batchResults = await Promise.all(
       batch.map(async (spec) => {
         const queryBody = [
-          "fields id,name,first_release_date,version_parent,total_rating,total_rating_count,rating,rating_count,cover.url;",
-          "search " + JSON.stringify(spec.search) + ";",
+          fields,
+          spec.slug
+            ? "where slug = " + JSON.stringify(spec.slug) + ";"
+            : "search " + JSON.stringify(spec.search) + ";",
           "limit 10;",
         ].join("\n");
 
         const candidates = (await igdbRequest("games", queryBody)) as BaseGame[];
         const candidate = candidates
-          .slice()
+          .filter(game => !/umineko.*saku/i.test(game.name))
+          .filter(game => !spec.slug || (game.version_parent == null && getReleaseYear(game) === spec.year))
           .sort(
             (a, b) =>
               getCandidateScore(spec, b) - getCandidateScore(spec, a)
@@ -275,10 +303,14 @@ async function resolveTopGames(): Promise<{
         continue;
       }
 
-      resolved.set(spec.rank, toRankedGame(spec, candidate));
+      if (resolved.has(candidate.id)) {
+        missing.push(spec.title);
+        continue;
+      }
+      resolved.set(candidate.id, toRankedGame(spec, candidate));
     }
 
-    if (start + SEARCH_BATCH_SIZE < TOP_GAMES.length) {
+    if (start + SEARCH_BATCH_SIZE < LEGACY_GAMES.length) {
       await sleep(SEARCH_BATCH_DELAY_MS);
     }
   }
@@ -314,7 +346,7 @@ export default async function handler(
       const result = await resolveTopGames();
       cache = {
         ...result,
-        expiresAt: Date.now() + CACHE_TTL_MS,
+        expiresAt: Date.now() + (result.missing.length ? 60_000 : CACHE_TTL_MS),
       };
     }
 

@@ -29,6 +29,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate ranking inputs and scores
+        run: |
+          node --test scripts/rankings.test.mjs
+          node scripts/rankings.mjs --check
+
       - name: Build
         run: npm run build
 
@@ -59,6 +64,10 @@ jobs:
       contents: read
 
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - name: Download deployment artifact
         uses: actions/download-artifact@v4
         with:
@@ -103,3 +112,13 @@ jobs:
           STATE="$(az webapp show --name civi-api --resource-group zehaidk --query state -o tsv)"
           echo "App Service state: $STATE"
           test "$STATE" = "Running"
+
+      - name: Verify live ranking with the deployment identity
+        env:
+          CIVI_API_RESOURCE: ${{ vars.CIVI_API_RESOURCE }}
+        run: |
+          if [ -z "$CIVI_API_RESOURCE" ]; then
+            echo "::warning::Set CIVI_API_RESOURCE to enable authenticated ranking verification"
+            exit 0
+          fi
+          node scripts/verify-ranking.mjs
