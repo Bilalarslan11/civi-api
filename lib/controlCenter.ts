@@ -1,8 +1,3 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-
-export const SESSION_COOKIE = "__Secure-control_center";
-export const SESSION_SECONDS = 12 * 60 * 60;
-
 export const sources = [
     { id: "game-companion", name: "Game companion", area: "Gaming", staleHours: 30 },
     { id: "deal-watch", name: "Deal watch", area: "Personal", staleHours: 30 },
@@ -23,38 +18,27 @@ export interface ControlReport {
     action: string | null;
 }
 
-function safeEqual(a: string, b: string): boolean {
-    const hash = (value: string) => createHash("sha256").update(value).digest();
-    return timingSafeEqual(hash(a), hash(b));
-}
-
-function configuredKey(value: string | undefined): value is string {
-    return typeof value === "string" && value.length >= 32;
-}
-
-export function acceptsKey(candidate: unknown, configured: string | undefined): boolean {
-    return configuredKey(configured) && typeof candidate === "string" && safeEqual(candidate, configured);
-}
-
-export function acceptsIngestKey(candidate: unknown, writeKey: string | undefined, viewKey: string | undefined): boolean {
-    return configuredKey(viewKey) && configuredKey(writeKey) && !safeEqual(viewKey, writeKey) && acceptsKey(candidate, writeKey);
-}
-
-export function createSession(key: string, now = Date.now()): string {
-    const expires = String(Math.floor(now / 1000) + SESSION_SECONDS);
-    const signature = createHmac("sha256", key).update("control-center:" + expires).digest("base64url");
-    return expires + "." + signature;
-}
-
-export function validSession(token: unknown, key: string | undefined, now = Date.now()): boolean {
-    if (!configuredKey(key) || typeof token !== "string") return false;
-    const match = /^(\d{10})\.([A-Za-z0-9_-]{43})$/.exec(token);
-    if (!match) return false;
-    const expires = Number(match[1]);
-    const current = Math.floor(now / 1000);
-    if (expires <= current || expires > current + SESSION_SECONDS) return false;
-    const expected = createHmac("sha256", key).update("control-center:" + match[1]).digest("base64url");
-    return safeEqual(match[2], expected);
+/** Trust this header only behind App Service's enabled, required Easy Auth middleware. */
+export function isControlOwner(header: unknown, configuredPrincipal: string | undefined): boolean {
+    const guid = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+    const pattern = new RegExp("^" + guid + "/" + guid + "$", "i");
+    if (typeof header !== "string" || header.length > 32768 || !configuredPrincipal || !pattern.test(configuredPrincipal)) return false;
+    try {
+        const principal = JSON.parse(Buffer.from(header, "base64").toString("utf8"));
+        if (principal.auth_typ !== "aad" || !Array.isArray(principal.claims)) return false;
+        const claim = (names: string[]) => {
+            const values = principal.claims.filter((c: unknown) => {
+                if (!c || typeof c !== "object") return false;
+                const record = c as Record<string, unknown>;
+                return typeof record.typ === "string" && names.includes(record.typ) && typeof record.val === "string";
+            }).map((c: { val: string }) => c.val.toLowerCase());
+            const unique = [...new Set(values)];
+            return unique.length === 1 ? unique[0] : null;
+        };
+        const tenant = claim(["tid", "http://schemas.microsoft.com/identity/claims/tenantid"]);
+        const owner = claim(["oid", "http://schemas.microsoft.com/identity/claims/objectidentifier"]);
+        return tenant !== null && owner !== null && tenant + "/" + owner === configuredPrincipal.toLowerCase();
+    } catch { return false; }
 }
 
 export function parseReport(body: unknown, now = Date.now()): ControlReport | null {

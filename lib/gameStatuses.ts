@@ -10,7 +10,7 @@ export interface GameStatusEntry {
 
 let poolPromise: Promise<sql.ConnectionPool> | undefined;
 
-export function getPool(): Promise<sql.ConnectionPool> {
+function getPool(): Promise<sql.ConnectionPool> {
     if (!poolPromise) {
         const connectionString = process.env.AZURE_SQL_CONNECTION_STRING;
         if (!connectionString) {

@@ -1,43 +1,34 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { acceptsKey, acceptsIngestKey, createSession, validSession, parseReport, freshness, SESSION_SECONDS } from "../lib/controlCenter.ts";
+import { isControlOwner, parseReport, freshness } from "../lib/controlCenter.ts";
 
-const view = "v".repeat(48);
-const write = "w".repeat(48);
+const tid = "11111111-1111-1111-1111-111111111111", oid = "22222222-2222-2222-2222-222222222222";
+const owner = tid + "/" + oid;
+const header = (claims, auth_typ="aad") => Buffer.from(JSON.stringify({auth_typ, claims})).toString("base64");
+const principal = header([{typ:"tid",val:tid},{typ:"oid",val:oid}]);
 const now = Date.parse("2026-12-18T12:00:00Z");
 const valid = { sourceId: "game-companion", status: "ok", observedAt: "2026-12-18T11:00:00Z", summary: "Checked successfully." };
 
-test("fails closed when keys are absent, incorrect or weak; write key must be separate", () => {
-    assert.equal(acceptsKey(view, undefined), false);
-    assert.equal(acceptsKey("small", "small"), false);
-    assert.equal(acceptsKey(view, view), true);
-    assert.equal(acceptsKey(write, view), false);
-    assert.equal(acceptsIngestKey(write, write, view), true);
-    assert.equal(acceptsIngestKey(view, view, view), false);
-    assert.equal(acceptsIngestKey(write, write, undefined), false);
-    assert.equal(acceptsIngestKey(view, write, view), false);
-});
-
-test("session expires, rejects tampering and is revoked by key rotation", () => {
-    const session = createSession(view, now);
-    assert.equal(validSession(session, view, now), true);
-    assert.equal(validSession(session + "x", view, now), false);
-    assert.equal(validSession(session, write, now), false);
-    assert.equal(validSession(session, undefined, now), false);
-    assert.equal(validSession(session, view, now + SESSION_SECONDS * 1000), false);
+test("only exact authenticated tenant and object identifier are allowed", () => {
+    assert.equal(isControlOwner(principal, owner), true);
+    assert.equal(isControlOwner(undefined, owner), false);
+    assert.equal(isControlOwner(principal, undefined), false);
+    assert.equal(isControlOwner(principal, tid + "/" + tid), false);
+    assert.equal(isControlOwner(header([{typ:"tid",val:tid},{typ:"oid",val:oid}],"github"), owner), false);
+    assert.equal(isControlOwner(header([{typ:"tid",val:tid},{typ:"oid",val:oid},{typ:"oid",val:tid}]), owner), false);
+    assert.equal(isControlOwner(header([{typ:"http://schemas.microsoft.com/identity/claims/tenantid",val:tid},{typ:"http://schemas.microsoft.com/identity/claims/objectidentifier",val:oid}]), owner), true);
+    assert.equal(isControlOwner("bad base64", owner), false);
 });
 
 test("validation rejects unknown sources, invalid states, future report and oversized content", () => {
     assert.equal(parseReport(valid, now)?.sourceId, "game-companion");
-    for (const bad of [
-        null, { ...valid, sourceId: "unknown" }, { ...valid, status: "success" },
-        { ...valid, observedAt: "invalid" }, { ...valid, observedAt: "2026-12-19T13:00:00Z" },
-        { ...valid, summary: "" }, { ...valid, summary: "a".repeat(2001) },
-        { ...valid, action: { text: "bad" } },
-    ]) assert.equal(parseReport(bad, now), null);
+    for (const bad of [null, {...valid,sourceId:"unknown"}, {...valid,status:"success"},
+        {...valid,observedAt:"invalid"}, {...valid,observedAt:"2026-12-19T13:00:00Z"},
+        {...valid,summary:""}, {...valid,summary:"a".repeat(2001)}, {...valid,action:{text:"bad"}}]) {
+        assert.equal(parseReport(bad, now), null);
+    }
 });
-
-test("freshness represented separately from result; absent data never looks healthy", () => {
+test("missing and stale results never appear fresh", () => {
     const report = parseReport(valid, now);
     assert.equal(freshness(undefined, 2, now), "not-connected");
     assert.equal(freshness(report, 2, now), "fresh");
