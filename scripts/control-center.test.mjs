@@ -28,6 +28,11 @@ test("validation rejects unknown sources, invalid states, future report and over
         assert.equal(parseReport(bad, now), null);
     }
 });
+test("normalizes real automation timestamps with microsecond precision", () => {
+    const report = parseReport({...valid, observedAt:"2026-12-18T07:15:47.729134Z"}, now);
+    assert.equal(report?.observedAt, "2026-12-18T07:15:47.729Z");
+    assert.equal(parseReport({...valid, observedAt:"2026-12-18T07:15:47.729134567+00:00"}, now)?.observedAt, "2026-12-18T07:15:47.729Z");
+});
 test("missing and stale results never appear fresh", () => {
     const report = parseReport(valid, now);
     assert.equal(freshness(undefined, 2, now), "not-connected");
