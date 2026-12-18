@@ -46,7 +46,7 @@ export function parseReport(body: unknown, now = Date.now()): ControlReport | nu
     const b = body as Record<string, unknown>;
     const source = sources.find(item => item.id === b.sourceId);
     if (!source || typeof b.status !== "string" || !["ok", "quiet", "action", "blocked"].includes(b.status)) return null;
-    if (typeof b.observedAt !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?(Z|[+-]\d{2}:\d{2})$/.test(b.observedAt)) return null;
+    if (typeof b.observedAt !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,9})?(Z|[+-]\d{2}:\d{2})$/.test(b.observedAt)) return null;
     const millis = Date.parse(b.observedAt);
     if (!Number.isFinite(millis) || millis > now + 5 * 60_000) return null;
     if (typeof b.summary !== "string" || !b.summary.trim() || b.summary.length > 2000) return null;
