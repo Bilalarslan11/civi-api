@@ -1,0 +1,36 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { isControlOwner, parseReport, freshness } from "../lib/controlCenter.ts";
+
+const tid = "11111111-1111-1111-1111-111111111111", oid = "22222222-2222-2222-2222-222222222222";
+const owner = tid + "/" + oid;
+const header = (claims, auth_typ="aad") => Buffer.from(JSON.stringify({auth_typ, claims})).toString("base64");
+const principal = header([{typ:"tid",val:tid},{typ:"oid",val:oid}]);
+const now = Date.parse("2026-12-18T12:00:00Z");
+const valid = { sourceId: "game-companion", status: "ok", observedAt: "2026-12-18T11:00:00Z", summary: "Checked successfully." };
+
+test("only exact authenticated tenant and object identifier are allowed", () => {
+    assert.equal(isControlOwner(principal, owner), true);
+    assert.equal(isControlOwner(undefined, owner), false);
+    assert.equal(isControlOwner(principal, undefined), false);
+    assert.equal(isControlOwner(principal, tid + "/" + tid), false);
+    assert.equal(isControlOwner(header([{typ:"tid",val:tid},{typ:"oid",val:oid}],"github"), owner), false);
+    assert.equal(isControlOwner(header([{typ:"tid",val:tid},{typ:"oid",val:oid},{typ:"oid",val:tid}]), owner), false);
+    assert.equal(isControlOwner(header([{typ:"http://schemas.microsoft.com/identity/claims/tenantid",val:tid},{typ:"http://schemas.microsoft.com/identity/claims/objectidentifier",val:oid}]), owner), true);
+    assert.equal(isControlOwner("bad base64", owner), false);
+});
+
+test("validation rejects unknown sources, invalid states, future report and oversized content", () => {
+    assert.equal(parseReport(valid, now)?.sourceId, "game-companion");
+    for (const bad of [null, {...valid,sourceId:"unknown"}, {...valid,status:"success"},
+        {...valid,observedAt:"invalid"}, {...valid,observedAt:"2026-12-19T13:00:00Z"},
+        {...valid,summary:""}, {...valid,summary:"a".repeat(2001)}, {...valid,action:{text:"bad"}}]) {
+        assert.equal(parseReport(bad, now), null);
+    }
+});
+test("missing and stale results never appear fresh", () => {
+    const report = parseReport(valid, now);
+    assert.equal(freshness(undefined, 2, now), "not-connected");
+    assert.equal(freshness(report, 2, now), "fresh");
+    assert.equal(freshness(report, 0.5, now), "stale");
+});

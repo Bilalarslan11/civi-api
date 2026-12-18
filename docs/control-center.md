@@ -1,0 +1,24 @@
+# Control center
+
+Open `https://api.zehai.dk/.auth/login/aad?post_login_redirect_uri=/control` using the existing Microsoft Entra login. The dashboard only discloses data to the exact tenant/object identifier configured in `CONTROL_OWNER_PRINCIPAL` (format: tenant GUID / user object GUID, with no spaces). Keep App Service authentication **enabled and required**: its injected client principal is the trust boundary. No separate password is required.
+
+## Existing Azure resources only
+
+Reports are stored as private, atomically replaced JSON files under `/home/data/control-center`, outside the read-only run-from-package web root. This is appropriate for the existing single-instance App Service. In a multi-instance deployment replace the in-process write queue with a distributed transactional store. Azure SQL is never touched by regular dashboard polling, so the existing free serverless tier can auto-pause. Game counts are fetched on demand.
+
+## Automation bridge
+
+Set two App Service environment variables:
+
+- `CONTROL_BRIDGE_REPO`: owner/private-repo name, kept out of the public app configuration.
+- `CONTROL_GITHUB_READ_TOKEN`: a fine-grained GitHub token restricted to that one private repository, Contents read-only. Store it here only, not in code, URLs, prompts, or logs. Rotate it before expiry.
+
+Each existing scheduled monitor updates its own file on the dedicated `control-center-feed` branch at `control-center/<sourceId>.json` using the user's authorized GitHub connector. It does this only after completing its original monitoring and notifications. It must not publish sensitive account details, holdings, balances, credentials, or raw reports. The Azure app reads the five fixed files on owner dashboard access (at most once every five minutes per process), validates each result and atomically caches it in Azure; unavailable sources retain their last genuinely observed report with a visible bridge warning. No additional automation slot or paid Azure service is needed. The dashboard does not invent reports when a bridge is not configured.
+
+## Producer contract
+
+Source IDs: `game-companion`, `deal-watch`, `game-rankings`, `event-watch`, `portfolio-watch`, `agent-workflow`. Body: `sourceId`, `status` (ok, quiet, action, blocked), `observedAt` (ISO timestamp with timezone), `summary` (1–2000 characters), optional `action` (up to 500 characters). Each source is a separate file; GitHub update_file requires a fresh blob SHA. An owner-authenticated local producer may also POST the same JSON to `/api/control` using its existing Azure authentication, never an anonymous endpoint or a token in a prompt. An equal/older observation is ignored.
+
+## Verification
+
+Run `node --test scripts/control-center.test.mjs`, `npm run build`, and `node scripts/control-center-smoke.mjs`. The app uses Azure's authenticated principal; the standalone smoke test injects local test-only fixture claims, not production user IDs. Confirm the real App Service denies anonymous requests and that the configured owner can sign in. Check that the bridge has received five current monitor results; do not claim a healthy feed until this is verified.

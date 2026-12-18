@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createServer } from "node:net";
+import { setTimeout as delay } from "node:timers/promises";
+
+const owner = "11111111-1111-1111-1111-111111111111/22222222-2222-2222-2222-222222222222";
+const [tid, oid] = owner.split("/");
+const claim = Buffer.from(JSON.stringify({auth_typ:"aad",claims:[{typ:"tid",val:tid},{typ:"oid",val:oid}]})).toString("base64");
+const dir = await mkdtemp(join(tmpdir(),"control-center-test-"));
+const probe = createServer();
+await new Promise((resolve,reject)=>{probe.once("error",reject);probe.listen(0,"127.0.0.1",resolve)});
+const port=probe.address().port;
+await new Promise(resolve=>probe.close(resolve));
+const base="http://127.0.0.1:"+port;
+const proc=spawn(process.execPath,[".next/standalone/server.js"],{
+    env:{...process.env,PORT:String(port),HOSTNAME:"127.0.0.1",CONTROL_OWNER_PRINCIPAL:owner,CONTROL_STORE_DIR:dir,CONTROL_GITHUB_READ_TOKEN:"",CONTROL_BRIDGE_REPO:"",AZURE_SQL_CONNECTION_STRING:""},
+    stdio:"ignore",
+});
+try {
+    let live=false;
+    for(let i=0;i<80;i++){try{if((await fetch(base+"/control")).ok){live=true;break;}}catch{}await delay(100);}
+    assert(live,"server failed to start");
+    assert.equal((await fetch(base+"/api/control")).status,403);
+    const headers={"x-ms-client-principal":claim};
+    const get=()=>fetch(base+"/api/control",{headers});
+    const post=body=>fetch(base+"/api/control",{method:"POST",headers:{...headers,"content-type":"application/json"},body:JSON.stringify(body)});
+    const first=await (await get()).json();
+    assert.equal(first.bridge.state,"not-configured");
+    assert.equal(first.reportStoreAvailable,true);
+    assert(first.sources.every(s=>s.report===null&&s.freshness==="not-connected"));
+    assert.equal((await post({})).status,400);
+    const report={sourceId:"agent-workflow",status:"ok",observedAt:new Date().toISOString(),summary:"Test only."};
+    assert.deepEqual(await (await post(report)).json(),{updated:true});
+    assert.deepEqual(await (await post({...report,summary:"Duplicate."})).json(),{updated:false});
+    assert.deepEqual(await (await post({...report,observedAt:new Date(Date.now()-100000).toISOString()})).json(),{updated:false});
+    const latest=await (await get()).json();
+    assert.equal(latest.sources.find(s=>s.id==="agent-workflow").report.summary,"Test only.");
+    assert.equal((await fetch(base+"/api/control?games=1",{headers})).status,503);
+    console.log("Control center HTTP smoke test passed (owner authorization, report persistence, retry/idempotency and isolated SQL).");
+}finally{
+    proc.kill("SIGTERM");
+    await rm(dir,{recursive:true,force:true});
+}
