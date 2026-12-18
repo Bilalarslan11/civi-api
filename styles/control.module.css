@@ -1,0 +1,34 @@
+.shell{min-height:100vh;background:#10131a;color:#ecedf1;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:42px 22px 80px;box-sizing:border-box}
+.frame{max-width:1080px;margin:0 auto}
+.header,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.header{margin-bottom:20px;flex-wrap:wrap}
+.header h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.043em;font-weight:650;margin:3px 0}
+.eyebrow{font-size:11px;color:#a6aebf;letter-spacing:.18em;font-weight:700;margin:0}
+.shell button,.shell input{border:1px solid #3b4150;border-radius:8px;padding:10px 14px;background:#1a1f2c;color:#f4f4f8;font:inherit}
+.shell button{cursor:pointer}
+.shell button:hover{background:#2b3245}
+.shell button:focus-visible,.shell input:focus-visible,.shell a:focus-visible{outline:2px solid #aeb9ff;outline-offset:3px}
+.shell button:disabled{opacity:.55;cursor:not-allowed}
+.shell a{color:#b4c3ff}
+.muted,.shell small{color:#a6aebf;font-size:13px;font-weight:400}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:25px 0 32px}
+.metrics>div,.card,.ticket,.login{border:1px solid #303747;background:#191e29;border-radius:12px;padding:18px}
+.metrics span{font-size:13px;color:#bbc2d2}
+.metrics strong{display:block;font-size:32px;font-weight:650;margin-top:8px}
+.section{margin-top:30px}
+.section h2,.login h2{font-size:18px;font-weight:600;margin:0 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.list{display:grid;gap:10px}
+.card h3,.ticket h3{margin:0;font-size:16px;font-weight:600;min-width:0}
+.card p,.ticket p{margin:12px 0;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+.card>.muted{margin:0 0 5px}
+.row{flex-wrap:wrap}
+.badge{white-space:nowrap;font-size:11px;padding:4px 8px;border-radius:20px;background:#323b4d;color:#d0d6df}
+.badge[data-state="ok"],.badge[data-state="quiet"]{background:#16372c;color:#b1ebd1}
+.badge[data-state="action"],.badge[data-state="stale"]{background:#49381e;color:#ffe1a3}
+.badge[data-state="blocked"]{background:#4b2830;color:#ffd2d4}
+.warning{background:#392b22;border-radius:8px;padding:12px;color:#ffe0ac}
+.login{max-width:380px;margin:45px auto;display:grid;gap:12px}
+.login label{font-size:14px}
+.login input{width:100%;box-sizing:border-box}
+@media(max-width:600px){.shell{padding:24px 14px 60px}.grid{grid-template-columns:1fr}.metrics{gap:7px}.metrics>div{padding:12px 9px}.metrics strong{font-size:23px}.metrics span{font-size:11px}.row{align-items:flex-start}}
