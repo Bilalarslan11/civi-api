@@ -39,6 +39,20 @@ try {
     const latest=await (await get()).json();
     assert.equal(latest.sources.find(s=>s.id==="agent-workflow").report.summary,"Test only.");
     assert.equal((await fetch(base+"/api/control?games=1",{headers})).status,503);
+    const overview=()=>fetch(base+"/api/control/overview",{headers});
+    const save=body=>fetch(base+"/api/control/overview",{method:"POST",headers:{...headers,"content-type":"application/json"},body:JSON.stringify(body)});
+    assert.equal((await fetch(base+"/api/control/overview")).status,403);
+    assert.deepEqual(await (await overview()).json(),{entries:[]});
+    assert.equal((await save({title:"Invalid"})).status,400);
+    const draft={kind:"goals",title:"Test goal",detail:"Test detail",state:"active",linkedTo:null};
+    const created=(await (await save(draft)).json()).entry;
+    assert.equal(created.title,"Test goal");
+    const linked=(await (await save({...draft,kind:"projects",title:"Test project",linkedTo:created.id})).json()).entry;
+    assert.equal(linked.linkedTo,created.id);
+    assert.equal((await save({...draft,id:created.id,linkedTo:created.id})).status,409);
+    const complete=(await (await save({...draft,id:created.id,state:"done"})).json()).entry;
+    assert.equal(complete.state,"done");
+    assert.equal((await (await overview()).json()).entries.length,2);
     console.log("Control center HTTP smoke test passed (owner authorization, report persistence, retry/idempotency and isolated SQL).");
 }finally{
     proc.kill("SIGTERM");
