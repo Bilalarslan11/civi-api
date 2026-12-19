@@ -1,6 +1,7 @@
 import { mkdir, readFile, rename, writeFile, unlink } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
+import { publisherConfigured } from "./reportPublisher";
 import { parseReport, sources, type ControlReport, type SourceId } from "./controlCenter";
 
 const directory = () => process.env.CONTROL_STORE_DIR || "/home/data/control-center";
@@ -45,6 +46,29 @@ export function saveControlReport(report: ControlReport): Promise<boolean> {
     return task;
 }
 
+// A receipt is updated only after an authenticated publish; it is separate
+// from report freshness and does not invent a fresh observation.
+const receipt = (id: SourceId) => join(directory(), "push-" + id + ".json");
+export async function recordPushReceipt(id: SourceId): Promise<void> {
+    await mkdir(directory(), {recursive:true,mode:0o700});
+    const tmp = receipt(id) + "." + randomUUID() + ".tmp";
+    try {
+        await writeFile(tmp, JSON.stringify({receivedAt:new Date().toISOString()}), {mode:0o600,flag:"wx"});
+        await rename(tmp, receipt(id));
+    } finally {await unlink(tmp).catch(()=>undefined);}
+}
+async function pushBridge():Promise<BridgeResult> {
+    const monitorSources = sources.filter(s=>s.id!=="agent-workflow");
+    const checks=await Promise.all(monitorSources.map(async s=>{
+        try {
+            const row=JSON.parse(await readFile(receipt(s.id),"utf8"));
+            const time=Date.parse(row.receivedAt);
+            return Number.isFinite(time)&&time<=Date.now()&&Date.now()-time<3*3600000;
+        }catch{return false;}
+    }));
+    const received=checks.filter(Boolean).length;
+    return {state:received===monitorSources.length?"connected":received>0?"partial":"unavailable",checkedAt:new Date().toISOString(),received};
+}
 type BridgeState = "not-configured" | "connected" | "partial" | "unavailable";
 interface BridgeResult { state: BridgeState; checkedAt: string | null; received: number }
 
@@ -53,6 +77,7 @@ let expiresAt = 0;
 let working: Promise<BridgeResult> | undefined;
 
 export function refreshBridge(): Promise<BridgeResult> {
+    if(publisherConfigured())return pushBridge();
     if (working) return working;
     if (Date.now() < expiresAt) return Promise.resolve(lastBridge);
     working = (async () => {
