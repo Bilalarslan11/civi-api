@@ -22,3 +22,14 @@ Source IDs: `game-companion`, `deal-watch`, `game-rankings`, `event-watch`, `por
 ## Verification
 
 Run `node --test scripts/control-center.test.mjs`, `npm run build`, and `node scripts/control-center-smoke.mjs`. The app uses Azure's authenticated principal; the standalone smoke test injects local test-only fixture claims, not production user IDs. Confirm the real App Service denies anonymous requests and that the configured owner can sign in. Check that the bridge has received five current monitor results; do not claim a healthy feed until this is verified.
+
+## Atlas personal overview
+
+The existing authenticated `/control` page now presents a visual map with Thoughts, Goals, Projects, Automations and Decisions. The four editable entry types are stored separately from monitor reports in `overview-v1.json` within `CONTROL_STORE_DIR`. Entries and relationships are private; no personal entries belong in the application's source repository.
+
+- `GET /api/control/overview` returns the current owner's entries.
+- `POST /api/control/overview` creates a record when no `id` is supplied, or updates a record using its existing UUID. The JSON body contains `kind` (thoughts/goals/projects/decisions), `title`, `detail`, `state` (active/parked/done), and `linkedTo` (null or another entry's UUID).
+- The same App Service Easy Auth owner check protects both operations. Writes are serialized and atomically persisted; a record can be completed or parked without destructive deletion. Max 250 records.
+- Monitor reports feed the Automations constellation and automatically derive Decisions from actionable, blocked, or stale reports. Unavailable coverage is explicitly surfaced.
+- New thoughts can be captured directly; an authorized assistant may also create/update entries when acting on behalf of the owner. There is no automatic access to all private chats or an unapproved LLM service. The monitor feed still requires a functioning private transport.
+- The procedural Canvas visual is responsive and respects reduced-motion preferences. No external fonts, visual assets, tracking or paid rendering services are required.
