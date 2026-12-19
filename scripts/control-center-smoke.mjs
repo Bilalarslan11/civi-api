@@ -9,6 +9,9 @@ import { setTimeout as delay } from "node:timers/promises";
 const owner = "11111111-1111-1111-1111-111111111111/22222222-2222-2222-2222-222222222222";
 const [tid, oid] = owner.split("/");
 const claim = Buffer.from(JSON.stringify({auth_typ:"aad",claims:[{typ:"tid",val:tid},{typ:"oid",val:oid}]})).toString("base64");
+const publisherObject="33333333-3333-3333-3333-333333333333";
+const publisherApp="44444444-4444-4444-4444-444444444444";
+const publisher=Buffer.from(JSON.stringify({auth_typ:"aad",claims:[{typ:"tid",val:tid},{typ:"oid",val:publisherObject},{typ:"appid",val:publisherApp}]})).toString("base64");
 const dir = await mkdtemp(join(tmpdir(),"control-center-test-"));
 const probe = createServer();
 await new Promise((resolve,reject)=>{probe.once("error",reject);probe.listen(0,"127.0.0.1",resolve)});
@@ -16,7 +19,7 @@ const port=probe.address().port;
 await new Promise(resolve=>probe.close(resolve));
 const base="http://127.0.0.1:"+port;
 const proc=spawn(process.execPath,[".next/standalone/server.js"],{
-    env:{...process.env,PORT:String(port),HOSTNAME:"127.0.0.1",CONTROL_OWNER_PRINCIPAL:owner,CONTROL_STORE_DIR:dir,CONTROL_GITHUB_READ_TOKEN:"",CONTROL_BRIDGE_REPO:"",AZURE_SQL_CONNECTION_STRING:""},
+    env:{...process.env,PORT:String(port),HOSTNAME:"127.0.0.1",CONTROL_OWNER_PRINCIPAL:owner,CONTROL_REPORT_PUBLISHER:tid+"/"+publisherObject+"/"+publisherApp,CONTROL_STORE_DIR:dir,CONTROL_GITHUB_READ_TOKEN:"",CONTROL_BRIDGE_REPO:"",AZURE_SQL_CONNECTION_STRING:""},
     stdio:"ignore",
 });
 try {
@@ -28,7 +31,7 @@ try {
     const get=()=>fetch(base+"/api/control",{headers});
     const post=body=>fetch(base+"/api/control",{method:"POST",headers:{...headers,"content-type":"application/json"},body:JSON.stringify(body)});
     const first=await (await get()).json();
-    assert.equal(first.bridge.state,"not-configured");
+    assert.equal(first.bridge.state,"unavailable");
     assert.equal(first.reportStoreAvailable,true);
     assert(first.sources.every(s=>s.report===null&&s.freshness==="not-connected"));
     assert.equal((await post({})).status,400);
@@ -53,6 +56,17 @@ try {
     const complete=(await (await save({...draft,id:created.id,state:"done"})).json()).entry;
     assert.equal(complete.state,"done");
     assert.equal((await (await overview()).json()).entries.length,2);
+    const publish=(report,identity=publisher)=>fetch(base+"/api/control/ingest",{method:"POST",headers:{"x-ms-client-principal":identity,"content-type":"application/json"},body:JSON.stringify(report)});
+    const publicReport={...report,sourceId:"game-companion"};
+    assert.equal((await publish(publicReport,claim)).status,403);
+    assert.equal((await publish(report)).status,400);
+    assert.equal((await publish(publicReport)).status,200);
+    assert.deepEqual(await (await publish(publicReport)).json(),{updated:false});
+    for(const path of ["/control","/api/control","/api/control/overview","/api/statuses","/statuses","/api/games","/api/control/ingest"]){
+        assert.equal((await fetch(base+path,{headers:{"x-ms-client-principal":publisher}})).status,403,path);
+    }
+    assert.equal((await fetch(base+"/api/statuses",{method:"DELETE",headers:{"x-ms-client-principal":publisher}})).status,403);
+    assert.equal((await (await get()).json()).bridge.state,"partial");
     console.log("Control center HTTP smoke test passed (owner authorization, report persistence, retry/idempotency and isolated SQL).");
 }finally{
     proc.kill("SIGTERM");
