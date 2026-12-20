@@ -1,0 +1,2365 @@
+{
+  "charts": {
+    "opencritic": {
+      "date": "2026-12-20",
+      "url": "https://opencritic.com/browse/all",
+      "entries": [
+        {
+          "position": 1,
+          "label": "Grand Theft Auto VI",
+          "link": "https://opencritic.com/game/15398/grand-theft-auto-vi",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 2,
+          "label": "Super Mario Odyssey",
+          "link": "https://opencritic.com/game/4504/super-mario-odyssey",
+          "id": null,
+          "sourceYear": 2017
+        },
+        {
+          "position": 3,
+          "label": "Baldur's Gate 3",
+          "link": "https://opencritic.com/game/9136/baldurs-gate-3",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 4,
+          "label": "The Legend of Zelda: Ocarina of Time",
+          "link": "https://opencritic.com/game/21344/the-legend-of-zelda-ocarina-of-time",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 5,
+          "label": "The Legend of Zelda: Breath of the Wild",
+          "link": "https://opencritic.com/game/1548/the-legend-of-zelda-breath-of-the-wild",
+          "id": null,
+          "sourceYear": 2017
+        },
+        {
+          "position": 6,
+          "label": "Red Dead Redemption 2",
+          "link": "https://opencritic.com/game/3717/red-dead-redemption-2",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 7,
+          "label": "The Legend of Zelda: Tears of the Kingdom",
+          "link": "https://opencritic.com/game/14343/the-legend-of-zelda-tears-of-the-kingdom",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 8,
+          "label": "Elden Ring",
+          "link": "https://opencritic.com/game/12090/elden-ring",
+          "id": null,
+          "sourceYear": 2022
+        },
+        {
+          "position": 9,
+          "label": "The Legend of Zelda: Tears of the Kingdom Nintendo Switch 2 Edition",
+          "link": "https://opencritic.com/game/19282/the-legend-of-zelda-tears-of-the-kingdom-nintendo-switch-2-edition",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 10,
+          "label": "Astro Bot",
+          "link": "https://opencritic.com/game/17118/astro-bot",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 11,
+          "label": "The Last of Us Remastered",
+          "link": "https://opencritic.com/game/234/the-last-of-us-remastered",
+          "id": null,
+          "sourceYear": 2014
+        },
+        {
+          "position": 12,
+          "label": "God of War",
+          "link": "https://opencritic.com/game/5434/god-of-war",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 13,
+          "label": "Hades II",
+          "link": "https://opencritic.com/game/16683/hades-ii",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 14,
+          "label": "Persona 5 Royal",
+          "link": "https://opencritic.com/game/8785/persona-5-royal",
+          "id": null,
+          "sourceYear": 2019
+        },
+        {
+          "position": 15,
+          "label": "Metroid Prime Remastered",
+          "link": "https://opencritic.com/game/14280/metroid-prime-remastered",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 16,
+          "label": "Persona 5",
+          "link": "https://opencritic.com/game/1537/persona-5",
+          "id": null,
+          "sourceYear": 2017
+        },
+        {
+          "position": 17,
+          "label": "Hades",
+          "link": "https://opencritic.com/game/10181/hades",
+          "id": null,
+          "sourceYear": 2020
+        },
+        {
+          "position": 18,
+          "label": "Elden Ring: Shadow of the Erdtree",
+          "link": "https://opencritic.com/game/16525/elden-ring-shadow-of-the-erdtree",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 19,
+          "label": "Divinity: Original Sin 2",
+          "link": "https://opencritic.com/game/3828/divinity-original-sin-2",
+          "id": null,
+          "sourceYear": 2017
+        },
+        {
+          "position": 20,
+          "label": "Journey",
+          "link": "https://opencritic.com/game/1436/journey",
+          "id": null,
+          "sourceYear": 2015
+        },
+        {
+          "position": 21,
+          "label": "The House in Fata Morgana",
+          "link": "https://opencritic.com/game/2847/the-house-in-fata-morgana",
+          "id": null,
+          "sourceYear": 2016
+        },
+        {
+          "position": 22,
+          "label": "Dead Cells: The Queen & the Sea",
+          "link": "https://opencritic.com/game/12550/dead-cells-the-queen-the-sea",
+          "id": null,
+          "sourceYear": 2022
+        },
+        {
+          "position": 23,
+          "label": "Mythmatch",
+          "link": "https://opencritic.com/game/20349/mythmatch",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 24,
+          "label": "Undertale",
+          "link": "https://opencritic.com/game/1907/undertale",
+          "id": null,
+          "sourceYear": 2015
+        },
+        {
+          "position": 25,
+          "label": "Super Mario 3D World",
+          "link": "https://opencritic.com/game/753/super-mario-3d-world",
+          "id": null,
+          "sourceYear": 2013
+        },
+        {
+          "position": 26,
+          "label": "Grand Theft Auto IV",
+          "link": "https://opencritic.com/game/16209/grand-theft-auto-iv",
+          "id": null,
+          "sourceYear": 2008
+        },
+        {
+          "position": 27,
+          "label": "Half-Life: Alyx",
+          "link": "https://opencritic.com/game/8996/half-life-alyx",
+          "id": null,
+          "sourceYear": 2020
+        },
+        {
+          "position": 28,
+          "label": "Uncharted 4: A Thief's End",
+          "link": "https://opencritic.com/game/1538/uncharted-4-a-thiefs-end",
+          "id": null,
+          "sourceYear": 2016
+        },
+        {
+          "position": 29,
+          "label": "The Witcher 3: Wild Hunt",
+          "link": "https://opencritic.com/game/463/the-witcher-3-wild-hunt",
+          "id": null,
+          "sourceYear": 2015
+        },
+        {
+          "position": 30,
+          "label": "Final Fantasy XIV: Endwalker",
+          "link": "https://opencritic.com/game/11626/final-fantasy-xiv-endwalker",
+          "id": null,
+          "sourceYear": 2021
+        },
+        {
+          "position": 31,
+          "label": "The Last of Us Part II",
+          "link": "https://opencritic.com/game/8351/the-last-of-us-part-ii",
+          "id": null,
+          "sourceYear": 2020
+        },
+        {
+          "position": 32,
+          "label": "Vampire Survivors: Ode to Castlevania",
+          "link": "https://opencritic.com/game/17574/vampire-survivors-ode-to-castlevania",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 33,
+          "label": "Metal Gear Solid V: The Phantom Pain",
+          "link": "https://opencritic.com/game/1887/metal-gear-solid-v-the-phantom-pain",
+          "id": null,
+          "sourceYear": 2015
+        },
+        {
+          "position": 34,
+          "label": "The Witcher 3: Wild Hunt - Blood and Wine",
+          "link": "https://opencritic.com/game/2704/the-witcher-3-wild-hunt-blood-and-wine",
+          "id": null,
+          "sourceYear": 2016
+        },
+        {
+          "position": 35,
+          "label": "Grand Theft Auto V",
+          "link": "https://opencritic.com/game/163/grand-theft-auto-v",
+          "id": null,
+          "sourceYear": 2014
+        },
+        {
+          "position": 36,
+          "label": "Clair Obscur: Expedition 33",
+          "link": "https://opencritic.com/game/18026/clair-obscur-expedition-33",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 37,
+          "label": "God of War Ragnarök",
+          "link": "https://opencritic.com/game/12919/god-of-war-ragnar-k",
+          "id": null,
+          "sourceYear": 2022
+        },
+        {
+          "position": 38,
+          "label": "Resident Evil 2",
+          "link": "https://opencritic.com/game/6848/resident-evil-2",
+          "id": null,
+          "sourceYear": 2019
+        },
+        {
+          "position": 39,
+          "label": "Super Smash Bros. Ultimate",
+          "link": "https://opencritic.com/game/6223/super-smash-bros-ultimate",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 40,
+          "label": "Super Smash Bros. for Wii U",
+          "link": "https://opencritic.com/game/724/super-smash-bros-for-wii-u",
+          "id": null,
+          "sourceYear": 2014
+        },
+        {
+          "position": 41,
+          "label": "Demon's Souls (2020)",
+          "link": "https://opencritic.com/game/10255/demons-souls-2020-",
+          "id": null,
+          "sourceYear": 2020
+        },
+        {
+          "position": 42,
+          "label": "Forza Horizon 4",
+          "link": "https://opencritic.com/game/1573/forza-horizon-4",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 43,
+          "label": "Tsukihime -A piece of blue glass moon-",
+          "link": "https://opencritic.com/game/16918/tsukihime-a-piece-of-blue-glass-moon-",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 44,
+          "label": "Resident Evil 4 (2023)",
+          "link": "https://opencritic.com/game/14200/resident-evil-4-2023-",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 45,
+          "label": "Forza Horizon 5",
+          "link": "https://opencritic.com/game/11624/forza-horizon-5",
+          "id": null,
+          "sourceYear": 2021
+        },
+        {
+          "position": 46,
+          "label": "Disco Elysium",
+          "link": "https://opencritic.com/game/8419/disco-elysium",
+          "id": null,
+          "sourceYear": 2019
+        },
+        {
+          "position": 47,
+          "label": "Trails in the Sky 2nd Chapter",
+          "link": "https://opencritic.com/game/21335/trails-in-the-sky-2nd-chapter",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 48,
+          "label": "Microsoft Flight Simulator",
+          "link": "https://opencritic.com/game/9793/microsoft-flight-simulator",
+          "id": null,
+          "sourceYear": 2020
+        },
+        {
+          "position": 49,
+          "label": "Portal: Companion Collection",
+          "link": "https://opencritic.com/game/13325/portal-companion-collection",
+          "id": null,
+          "sourceYear": 2022
+        },
+        {
+          "position": 50,
+          "label": "Metaphor: ReFantazio",
+          "link": "https://opencritic.com/game/17289/metaphor-refantazio",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 51,
+          "label": "Balatro",
+          "link": "https://opencritic.com/game/16300/balatro",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 52,
+          "label": "Shadow of the Colossus",
+          "link": "https://opencritic.com/game/5118/shadow-of-the-colossus",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 53,
+          "label": "NieR: Automata Become as Gods Edition",
+          "link": "https://opencritic.com/game/6310/nier-automata-become-as-gods-edition",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 54,
+          "label": "Divinity: Original Sin 2 - Definitive Edition",
+          "link": "https://opencritic.com/game/6529/divinity-original-sin-2-definitive-edition",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 55,
+          "label": "Celeste",
+          "link": "https://opencritic.com/game/5403/celeste",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 56,
+          "label": "Mario Kart 8 Deluxe",
+          "link": "https://opencritic.com/game/4061/mario-kart-8-deluxe",
+          "id": null,
+          "sourceYear": 2017
+        },
+        {
+          "position": 57,
+          "label": "The Witcher 3: Wild Hunt - Remastered",
+          "link": "https://opencritic.com/game/21276/the-witcher-3-wild-hunt-remastered",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 58,
+          "label": "Street Fighter 6",
+          "link": "https://opencritic.com/game/14352/street-fighter-6",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 59,
+          "label": "Donkey Kong Bananza",
+          "link": "https://opencritic.com/game/18340/donkey-kong-bananza",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 60,
+          "label": "Mina the Hollower",
+          "link": "https://opencritic.com/game/19213/mina-the-hollower",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 61,
+          "label": "NieR: Automata Game of the YoRHa Edition",
+          "link": "https://opencritic.com/game/7334/nier-automata-game-of-the-yorha-edition",
+          "id": null,
+          "sourceYear": 2019
+        },
+        {
+          "position": 62,
+          "label": "Pizza Tower",
+          "link": "https://opencritic.com/game/14233/pizza-tower",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 63,
+          "label": "and Roger",
+          "link": "https://opencritic.com/game/19049/and-roger",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 64,
+          "label": "Asgard's Wrath 2",
+          "link": "https://opencritic.com/game/15979/asgards-wrath-2",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 65,
+          "label": "Dave the Diver: In the Jungle",
+          "link": "https://opencritic.com/game/20627/dave-the-diver-in-the-jungle",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 66,
+          "label": "Final Fantasy VII Rebirth",
+          "link": "https://opencritic.com/game/15136/final-fantasy-vii-rebirth",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 67,
+          "label": "Inside",
+          "link": "https://opencritic.com/game/2848/inside",
+          "id": null,
+          "sourceYear": 2016
+        },
+        {
+          "position": 68,
+          "label": "Hollow Knight: Silksong",
+          "link": "https://opencritic.com/game/7425/hollow-knight-silksong",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 69,
+          "label": "Satisfactory",
+          "link": "https://opencritic.com/game/17273/satisfactory",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 70,
+          "label": "The Killing Stone",
+          "link": "https://opencritic.com/game/21584/the-killing-stone",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 71,
+          "label": "Bloodborne",
+          "link": "https://opencritic.com/game/76/bloodborne",
+          "id": null,
+          "sourceYear": 2015
+        },
+        {
+          "position": 72,
+          "label": "Dota 2",
+          "link": "https://opencritic.com/game/9753/dota-2",
+          "id": null,
+          "sourceYear": 2013
+        },
+        {
+          "position": 73,
+          "label": "Forza Horizon 3",
+          "link": "https://opencritic.com/game/2842/forza-horizon-3",
+          "id": null,
+          "sourceYear": 2016
+        },
+        {
+          "position": 74,
+          "label": "Bayonetta 2",
+          "link": "https://opencritic.com/game/1462/bayonetta-2",
+          "id": null,
+          "sourceYear": 2014
+        },
+        {
+          "position": 75,
+          "label": "Sektori",
+          "link": "https://opencritic.com/game/19693/sektori",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 76,
+          "label": "Forza Horizon 6",
+          "link": "https://opencritic.com/game/19996/forza-horizon-6",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 77,
+          "label": "Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition",
+          "link": "https://opencritic.com/game/8342/dragon-quest-xi-s-echoes-of-an-elusive-age-definitive-edition",
+          "id": null,
+          "sourceYear": 2019
+        },
+        {
+          "position": 78,
+          "label": "Split Fiction",
+          "link": "https://opencritic.com/game/18192/split-fiction",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 79,
+          "label": "Super Mario Bros. Wonder",
+          "link": "https://opencritic.com/game/15123/super-mario-bros-wonder",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 80,
+          "label": "Ori and the Will of the Wisps",
+          "link": "https://opencritic.com/game/7403/ori-and-the-will-of-the-wisps",
+          "id": null,
+          "sourceYear": 2020
+        },
+        {
+          "position": 81,
+          "label": "Destiny 2: The Final Shape",
+          "link": "https://opencritic.com/game/16054/destiny-2-the-final-shape",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 82,
+          "label": "Overwatch",
+          "link": "https://opencritic.com/game/1673/overwatch",
+          "id": null,
+          "sourceYear": 2016
+        },
+        {
+          "position": 83,
+          "label": "The Stanley Parable: Ultra Deluxe",
+          "link": "https://opencritic.com/game/13083/the-stanley-parable-ultra-deluxe",
+          "id": null,
+          "sourceYear": 2022
+        },
+        {
+          "position": 84,
+          "label": "UFO 50",
+          "link": "https://opencritic.com/game/17307/ufo-50",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 85,
+          "label": "Xenoblade Chronicles 3: Future Redeemed",
+          "link": "https://opencritic.com/game/14872/xenoblade-chronicles-3-future-redeemed",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 86,
+          "label": "Schrödinger's Call",
+          "link": "https://opencritic.com/game/20596/schr-dingers-call",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 87,
+          "label": "Rayman Legends",
+          "link": "https://opencritic.com/game/288/rayman-legends",
+          "id": null,
+          "sourceYear": 2013
+        },
+        {
+          "position": 88,
+          "label": "Trails in the Sky 1st Chapter",
+          "link": "https://opencritic.com/game/19302/trails-in-the-sky-1st-chapter",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 89,
+          "label": "Stardew Valley",
+          "link": "https://opencritic.com/game/2242/stardew-valley",
+          "id": null,
+          "sourceYear": 2016
+        },
+        {
+          "position": 90,
+          "label": "Tekken 8",
+          "link": "https://opencritic.com/game/15734/tekken-8",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 91,
+          "label": "Tents and Trees",
+          "link": "https://opencritic.com/game/14434/tents-and-trees",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 92,
+          "label": "Slay the Princess",
+          "link": "https://opencritic.com/game/15687/slay-the-princess",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 93,
+          "label": "The Crimson Diamond",
+          "link": "https://opencritic.com/game/17169/the-crimson-diamond",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 94,
+          "label": "Öoo",
+          "link": "https://opencritic.com/game/19080/-oo",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 95,
+          "label": "Lost and Found Co.",
+          "link": "https://opencritic.com/game/19984/lost-and-found-co-",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 96,
+          "label": "Am I Nima",
+          "link": "https://opencritic.com/game/21508/am-i-nima",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 97,
+          "label": "The Legend of Zelda: A Link Between Worlds",
+          "link": "https://opencritic.com/game/2405/the-legend-of-zelda-a-link-between-worlds",
+          "id": null,
+          "sourceYear": 2013
+        },
+        {
+          "position": 98,
+          "label": "Ori and the Blind Forest",
+          "link": "https://opencritic.com/game/829/ori-and-the-blind-forest",
+          "id": null,
+          "sourceYear": 2015
+        },
+        {
+          "position": 99,
+          "label": "Crusader Kings III",
+          "link": "https://opencritic.com/game/9593/crusader-kings-iii",
+          "id": null,
+          "sourceYear": 2020
+        },
+        {
+          "position": 100,
+          "label": "Dreams",
+          "link": "https://opencritic.com/game/8786/dreams",
+          "id": null,
+          "sourceYear": 2020
+        },
+        {
+          "position": 101,
+          "label": "Caves of Qud",
+          "link": "https://opencritic.com/game/17907/caves-of-qud",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 102,
+          "label": "Animal Crossing: New Horizons",
+          "link": "https://opencritic.com/game/7409/animal-crossing-new-horizons",
+          "id": null,
+          "sourceYear": 2020
+        },
+        {
+          "position": 103,
+          "label": "Final Fantasy XIV: Shadowbringers",
+          "link": "https://opencritic.com/game/7836/final-fantasy-xiv-shadowbringers",
+          "id": null,
+          "sourceYear": 2019
+        },
+        {
+          "position": 104,
+          "label": "Valheim",
+          "link": "https://opencritic.com/game/12081/valheim",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 105,
+          "label": "Sekiro: Shadows Die Twice",
+          "link": "https://opencritic.com/game/6630/sekiro-shadows-die-twice",
+          "id": null,
+          "sourceYear": 2019
+        },
+        {
+          "position": 106,
+          "label": "Minecraft",
+          "link": "https://opencritic.com/game/194/minecraft",
+          "id": null,
+          "sourceYear": 2017
+        },
+        {
+          "position": 107,
+          "label": "Like A Dragon: Infinite Wealth",
+          "link": "https://opencritic.com/game/15906/like-a-dragon-infinite-wealth",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 108,
+          "label": "The Legend of Zelda: Majora's Mask 3D",
+          "link": "https://opencritic.com/game/2284/the-legend-of-zelda-majoras-mask-3d",
+          "id": null,
+          "sourceYear": 2015
+        },
+        {
+          "position": 109,
+          "label": "Dark Souls III",
+          "link": "https://opencritic.com/game/1520/dark-souls-iii",
+          "id": null,
+          "sourceYear": 2016
+        },
+        {
+          "position": 110,
+          "label": "Monster Hunter World",
+          "link": "https://opencritic.com/game/4903/monster-hunter-world",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 111,
+          "label": "Castlevania Dominus Collection",
+          "link": "https://opencritic.com/game/17221/castlevania-dominus-collection",
+          "id": null,
+          "sourceYear": 2024
+        },
+        {
+          "position": 112,
+          "label": "Tetris Effect",
+          "link": "https://opencritic.com/game/6863/tetris-effect",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 113,
+          "label": "Dave the Diver",
+          "link": "https://opencritic.com/game/15151/dave-the-diver",
+          "id": null,
+          "sourceYear": 2023
+        },
+        {
+          "position": 114,
+          "label": "Monster Hunter World: Iceborne",
+          "link": "https://opencritic.com/game/7898/monster-hunter-world-iceborne",
+          "id": null,
+          "sourceYear": 2019
+        },
+        {
+          "position": 115,
+          "label": "Death Stranding 2: On the Beach",
+          "link": "https://opencritic.com/game/18226/death-stranding-2-on-the-beach",
+          "id": null,
+          "sourceYear": 2025
+        },
+        {
+          "position": 116,
+          "label": "Mark of the Ninja: Remastered",
+          "link": "https://opencritic.com/game/6731/mark-of-the-ninja-remastered",
+          "id": null,
+          "sourceYear": 2018
+        },
+        {
+          "position": 117,
+          "label": "Hollow Knight",
+          "link": "https://opencritic.com/game/4002/hollow-knight",
+          "id": null,
+          "sourceYear": 2017
+        },
+        {
+          "position": 118,
+          "label": "DOOM: The Dark Ages | Revelations",
+          "link": "https://opencritic.com/game/20955/doom-the-dark-ages-revelations",
+          "id": null,
+          "sourceYear": 2026
+        },
+        {
+          "position": 119,
+          "label": "Paradigm",
+          "link": "https://opencritic.com/game/4173/paradigm",
+          "id": null,
+          "sourceYear": 2017
+        },
+        {
+          "position": 120,
+          "label": "Nier: Automata",
+          "link": "https://opencritic.com/game/3540/nier-automata",
+          "id": null,
+          "sourceYear": 2017
+        }
+      ]
+    },
+    "steam250": {
+      "date": "2026-12-20",
+      "url": "https://steam250.com/top250",
+      "entries": [
+        {
+          "position": 1,
+          "label": "Stardew Valley",
+          "link": "https://club.steam250.com/app/413150",
+          "id": null
+        },
+        {
+          "position": 2,
+          "label": "Terraria",
+          "link": "https://club.steam250.com/app/105600",
+          "id": null
+        },
+        {
+          "position": 3,
+          "label": "Left 4 Dead 2",
+          "link": "https://club.steam250.com/app/550",
+          "id": null
+        },
+        {
+          "position": 4,
+          "label": "Garry's Mod",
+          "link": "https://club.steam250.com/app/4000",
+          "id": null
+        },
+        {
+          "position": 5,
+          "label": "Euro Truck Simulator 2",
+          "link": "https://club.steam250.com/app/227300",
+          "id": null
+        },
+        {
+          "position": 6,
+          "label": "Black Myth: Wukong",
+          "link": "https://club.steam250.com/app/2358720",
+          "id": null
+        },
+        {
+          "position": 7,
+          "label": "Portal 2",
+          "link": "https://club.steam250.com/app/620",
+          "id": null
+        },
+        {
+          "position": 8,
+          "label": "Baldur's Gate 3",
+          "link": "https://club.steam250.com/app/1086940",
+          "id": null
+        },
+        {
+          "position": 9,
+          "label": "The Witcher 3: Wild Hunt — Remastered",
+          "link": "https://club.steam250.com/app/292030",
+          "id": null
+        },
+        {
+          "position": 10,
+          "label": "Hollow Knight",
+          "link": "https://club.steam250.com/app/367520",
+          "id": null
+        },
+        {
+          "position": 11,
+          "label": "Lethal Company",
+          "link": "https://club.steam250.com/app/1966720",
+          "id": null
+        },
+        {
+          "position": 12,
+          "label": "BeamNG.drive",
+          "link": "https://club.steam250.com/app/284160",
+          "id": null
+        },
+        {
+          "position": 13,
+          "label": "Hades",
+          "link": "https://club.steam250.com/app/1145360",
+          "id": null
+        },
+        {
+          "position": 14,
+          "label": "Bloons TD 6",
+          "link": "https://club.steam250.com/app/960090",
+          "id": null
+        },
+        {
+          "position": 15,
+          "label": "Schedule I",
+          "link": "https://club.steam250.com/app/3164500",
+          "id": null
+        },
+        {
+          "position": 16,
+          "label": "Vampire Survivors",
+          "link": "https://club.steam250.com/app/1794680",
+          "id": null
+        },
+        {
+          "position": 17,
+          "label": "Deep Rock Galactic",
+          "link": "https://club.steam250.com/app/548430",
+          "id": null
+        },
+        {
+          "position": 18,
+          "label": "The Forest",
+          "link": "https://club.steam250.com/app/242760",
+          "id": null
+        },
+        {
+          "position": 19,
+          "label": "Subnautica",
+          "link": "https://club.steam250.com/app/264710",
+          "id": null
+        },
+        {
+          "position": 20,
+          "label": "The Binding of Isaac: Rebirth",
+          "link": "https://club.steam250.com/app/250900",
+          "id": null
+        },
+        {
+          "position": 21,
+          "label": "People Playground",
+          "link": "https://club.steam250.com/app/1118200",
+          "id": null
+        },
+        {
+          "position": 22,
+          "label": "Half-Life 2",
+          "link": "https://club.steam250.com/app/220",
+          "id": null
+        },
+        {
+          "position": 23,
+          "label": "Resident Evil 4",
+          "link": "https://club.steam250.com/app/2050650",
+          "id": null
+        },
+        {
+          "position": 24,
+          "label": "RimWorld",
+          "link": "https://club.steam250.com/app/294100",
+          "id": null
+        },
+        {
+          "position": 25,
+          "label": "Portal",
+          "link": "https://club.steam250.com/app/400",
+          "id": null
+        },
+        {
+          "position": 26,
+          "label": "Satisfactory",
+          "link": "https://club.steam250.com/app/526870",
+          "id": null
+        },
+        {
+          "position": 27,
+          "label": "R.E.P.O.",
+          "link": "https://club.steam250.com/app/3241660",
+          "id": null
+        },
+        {
+          "position": 28,
+          "label": "Phasmophobia",
+          "link": "https://club.steam250.com/app/739630",
+          "id": null
+        },
+        {
+          "position": 29,
+          "label": "Counter-Strike",
+          "link": "https://club.steam250.com/app/10",
+          "id": null
+        },
+        {
+          "position": 30,
+          "label": "Undertale",
+          "link": "https://club.steam250.com/app/391540",
+          "id": null
+        },
+        {
+          "position": 31,
+          "label": "ULTRAKILL",
+          "link": "https://club.steam250.com/app/1229490",
+          "id": null
+        },
+        {
+          "position": 32,
+          "label": "ELDEN RING",
+          "link": "https://club.steam250.com/app/1245620",
+          "id": null
+        },
+        {
+          "position": 33,
+          "label": "Balatro",
+          "link": "https://club.steam250.com/app/2379780",
+          "id": null
+        },
+        {
+          "position": 34,
+          "label": "Factorio",
+          "link": "https://club.steam250.com/app/427520",
+          "id": null
+        },
+        {
+          "position": 35,
+          "label": "Dying Light",
+          "link": "https://club.steam250.com/app/239140",
+          "id": null
+        },
+        {
+          "position": 36,
+          "label": "Don't Starve Together",
+          "link": "https://club.steam250.com/app/322330",
+          "id": null
+        },
+        {
+          "position": 37,
+          "label": "Palworld",
+          "link": "https://club.steam250.com/app/1623730",
+          "id": null
+        },
+        {
+          "position": 38,
+          "label": "Resident Evil 2",
+          "link": "https://club.steam250.com/app/883710",
+          "id": null
+        },
+        {
+          "position": 39,
+          "label": "Slay the Spire",
+          "link": "https://club.steam250.com/app/646570",
+          "id": null
+        },
+        {
+          "position": 40,
+          "label": "Detroit: Become Human",
+          "link": "https://club.steam250.com/app/1222140",
+          "id": null
+        },
+        {
+          "position": 41,
+          "label": "Slime Rancher",
+          "link": "https://club.steam250.com/app/433340",
+          "id": null
+        },
+        {
+          "position": 42,
+          "label": "Dispatch",
+          "link": "https://club.steam250.com/app/2592160",
+          "id": null
+        },
+        {
+          "position": 43,
+          "label": "Mount & Blade: Warband",
+          "link": "https://club.steam250.com/app/48700",
+          "id": null
+        },
+        {
+          "position": 44,
+          "label": "Phantom Blade Zero",
+          "link": "https://club.steam250.com/app/4115450",
+          "id": null
+        },
+        {
+          "position": 45,
+          "label": "Totally Accurate Battle Simulator",
+          "link": "https://club.steam250.com/app/508440",
+          "id": null
+        },
+        {
+          "position": 46,
+          "label": "DELTARUNE",
+          "link": "https://club.steam250.com/app/1671210",
+          "id": null
+        },
+        {
+          "position": 47,
+          "label": "Red Dead Redemption 2",
+          "link": "https://club.steam250.com/app/1174180",
+          "id": null
+        },
+        {
+          "position": 48,
+          "label": "Doki Doki Literature Club!",
+          "link": "https://club.steam250.com/app/698780",
+          "id": null
+        },
+        {
+          "position": 49,
+          "label": "Sekiro™: Shadows Die Twice - GOTY Edition",
+          "link": "https://club.steam250.com/app/814380",
+          "id": null
+        },
+        {
+          "position": 50,
+          "label": "Plants vs. Zombies GOTY Edition",
+          "link": "https://club.steam250.com/app/3590",
+          "id": null
+        },
+        {
+          "position": 51,
+          "label": "Tomb Raider Game of the Year",
+          "link": "https://club.steam250.com/app/203160",
+          "id": null
+        },
+        {
+          "position": 52,
+          "label": "Stray",
+          "link": "https://club.steam250.com/app/1332010",
+          "id": null
+        },
+        {
+          "position": 53,
+          "label": "American Truck Simulator",
+          "link": "https://club.steam250.com/app/270880",
+          "id": null
+        },
+        {
+          "position": 54,
+          "label": "Fallout: New Vegas",
+          "link": "https://club.steam250.com/app/22380",
+          "id": null
+        },
+        {
+          "position": 55,
+          "label": "Titanfall® 2",
+          "link": "https://club.steam250.com/app/1237970",
+          "id": null
+        },
+        {
+          "position": 56,
+          "label": "Dead Cells",
+          "link": "https://club.steam250.com/app/588650",
+          "id": null
+        },
+        {
+          "position": 57,
+          "label": "MiSide",
+          "link": "https://club.steam250.com/app/2527500",
+          "id": null
+        },
+        {
+          "position": 58,
+          "label": "Valheim",
+          "link": "https://club.steam250.com/app/892970",
+          "id": null
+        },
+        {
+          "position": 59,
+          "label": "DARK SOULS™ III",
+          "link": "https://club.steam250.com/app/374320",
+          "id": null
+        },
+        {
+          "position": 60,
+          "label": "Celeste",
+          "link": "https://club.steam250.com/app/504230",
+          "id": null
+        },
+        {
+          "position": 61,
+          "label": "Cuphead",
+          "link": "https://club.steam250.com/app/268910",
+          "id": null
+        },
+        {
+          "position": 62,
+          "label": "PEAK",
+          "link": "https://club.steam250.com/app/3527290",
+          "id": null
+        },
+        {
+          "position": 63,
+          "label": "It Takes Two",
+          "link": "https://club.steam250.com/app/1426210",
+          "id": null
+        },
+        {
+          "position": 64,
+          "label": "Resident Evil Requiem",
+          "link": "https://club.steam250.com/app/3764200",
+          "id": null
+        },
+        {
+          "position": 65,
+          "label": "Project Zomboid",
+          "link": "https://club.steam250.com/app/108600",
+          "id": null
+        },
+        {
+          "position": 66,
+          "label": "Helltaker",
+          "link": "https://club.steam250.com/app/1289310",
+          "id": null
+        },
+        {
+          "position": 67,
+          "label": "Half-Life: Alyx",
+          "link": "https://club.steam250.com/app/546560",
+          "id": null
+        },
+        {
+          "position": 68,
+          "label": "Clair Obscur: Expedition 33",
+          "link": "https://club.steam250.com/app/1903340",
+          "id": null
+        },
+        {
+          "position": 69,
+          "label": "Counter-Strike: Source",
+          "link": "https://club.steam250.com/app/240",
+          "id": null
+        },
+        {
+          "position": 70,
+          "label": "Geometry Dash",
+          "link": "https://club.steam250.com/app/322170",
+          "id": null
+        },
+        {
+          "position": 71,
+          "label": "The Elder Scrolls V: Skyrim",
+          "link": "https://club.steam250.com/app/72850",
+          "id": null
+        },
+        {
+          "position": 72,
+          "label": "Inscryption",
+          "link": "https://club.steam250.com/app/1092790",
+          "id": null
+        },
+        {
+          "position": 73,
+          "label": "Half-Life",
+          "link": "https://club.steam250.com/app/70",
+          "id": null
+        },
+        {
+          "position": 74,
+          "label": "DAVE THE DIVER",
+          "link": "https://club.steam250.com/app/1868140",
+          "id": null
+        },
+        {
+          "position": 75,
+          "label": "Life is Strange - Episode 1",
+          "link": "https://club.steam250.com/app/319630",
+          "id": null
+        },
+        {
+          "position": 76,
+          "label": "Team Fortress 2",
+          "link": "https://club.steam250.com/app/440",
+          "id": null
+        },
+        {
+          "position": 77,
+          "label": "POSTAL 2",
+          "link": "https://club.steam250.com/app/223470",
+          "id": null
+        },
+        {
+          "position": 78,
+          "label": "DOOM",
+          "link": "https://club.steam250.com/app/379720",
+          "id": null
+        },
+        {
+          "position": 79,
+          "label": "Oxygen Not Included",
+          "link": "https://club.steam250.com/app/457140",
+          "id": null
+        },
+        {
+          "position": 80,
+          "label": "Sid Meier's Civilization® V",
+          "link": "https://club.steam250.com/app/8930",
+          "id": null
+        },
+        {
+          "position": 81,
+          "label": "God of War",
+          "link": "https://club.steam250.com/app/1593500",
+          "id": null
+        },
+        {
+          "position": 82,
+          "label": "Divinity: Original Sin 2 - Definitive Edition",
+          "link": "https://club.steam250.com/app/435150",
+          "id": null
+        },
+        {
+          "position": 83,
+          "label": "Among Us",
+          "link": "https://club.steam250.com/app/945360",
+          "id": null
+        },
+        {
+          "position": 84,
+          "label": "Ori and the Will of the Wisps",
+          "link": "https://club.steam250.com/app/1057090",
+          "id": null
+        },
+        {
+          "position": 85,
+          "label": "Devil May Cry 5",
+          "link": "https://club.steam250.com/app/601150",
+          "id": null
+        },
+        {
+          "position": 86,
+          "label": "Split Fiction",
+          "link": "https://club.steam250.com/app/2001120",
+          "id": null
+        },
+        {
+          "position": 87,
+          "label": "Risk of Rain 2",
+          "link": "https://club.steam250.com/app/632360",
+          "id": null
+        },
+        {
+          "position": 88,
+          "label": "Hotline Miami",
+          "link": "https://club.steam250.com/app/219150",
+          "id": null
+        },
+        {
+          "position": 89,
+          "label": "Outlast",
+          "link": "https://club.steam250.com/app/238320",
+          "id": null
+        },
+        {
+          "position": 90,
+          "label": "Persona 5 Royal",
+          "link": "https://club.steam250.com/app/1687950",
+          "id": null
+        },
+        {
+          "position": 91,
+          "label": "Castle Crashers®",
+          "link": "https://club.steam250.com/app/204360",
+          "id": null
+        },
+        {
+          "position": 92,
+          "label": "Marvel’s Spider-Man Remastered",
+          "link": "https://club.steam250.com/app/1817070",
+          "id": null
+        },
+        {
+          "position": 93,
+          "label": "Dishonored",
+          "link": "https://club.steam250.com/app/205100",
+          "id": null
+        },
+        {
+          "position": 94,
+          "label": "Pizza Tower",
+          "link": "https://club.steam250.com/app/2231450",
+          "id": null
+        },
+        {
+          "position": 95,
+          "label": "Bongo Cat",
+          "link": "https://club.steam250.com/app/3419430",
+          "id": null
+        },
+        {
+          "position": 96,
+          "label": "Resident Evil Village",
+          "link": "https://club.steam250.com/app/1196590",
+          "id": null
+        },
+        {
+          "position": 97,
+          "label": "Dyson Sphere Program",
+          "link": "https://club.steam250.com/app/1366540",
+          "id": null
+        },
+        {
+          "position": 98,
+          "label": "Human Fall Flat",
+          "link": "https://club.steam250.com/app/477160",
+          "id": null
+        },
+        {
+          "position": 99,
+          "label": "Katana ZERO",
+          "link": "https://club.steam250.com/app/460950",
+          "id": null
+        },
+        {
+          "position": 100,
+          "label": "The Henry Stickmin Collection",
+          "link": "https://club.steam250.com/app/1089980",
+          "id": null
+        },
+        {
+          "position": 101,
+          "label": "Teardown",
+          "link": "https://club.steam250.com/app/1167630",
+          "id": null
+        },
+        {
+          "position": 102,
+          "label": "Kerbal Space Program",
+          "link": "https://club.steam250.com/app/220200",
+          "id": null
+        },
+        {
+          "position": 103,
+          "label": "Don't Starve",
+          "link": "https://club.steam250.com/app/219740",
+          "id": null
+        },
+        {
+          "position": 104,
+          "label": "Cult of the Lamb",
+          "link": "https://club.steam250.com/app/1313140",
+          "id": null
+        },
+        {
+          "position": 105,
+          "label": "OneShot",
+          "link": "https://club.steam250.com/app/420530",
+          "id": null
+        },
+        {
+          "position": 106,
+          "label": "Age of Empires II: Definitive Edition",
+          "link": "https://club.steam250.com/app/813780",
+          "id": null
+        },
+        {
+          "position": 107,
+          "label": "Raft",
+          "link": "https://club.steam250.com/app/648800",
+          "id": null
+        },
+        {
+          "position": 108,
+          "label": "OMORI",
+          "link": "https://club.steam250.com/app/1150690",
+          "id": null
+        },
+        {
+          "position": 109,
+          "label": "Persona 4 Golden",
+          "link": "https://club.steam250.com/app/1113000",
+          "id": null
+        },
+        {
+          "position": 110,
+          "label": "The Walking Dead",
+          "link": "https://club.steam250.com/app/207610",
+          "id": null
+        },
+        {
+          "position": 111,
+          "label": "Papers, Please",
+          "link": "https://club.steam250.com/app/239030",
+          "id": null
+        },
+        {
+          "position": 112,
+          "label": "South Park™: The Stick of Truth™",
+          "link": "https://club.steam250.com/app/213670",
+          "id": null
+        },
+        {
+          "position": 113,
+          "label": "How to Fish",
+          "link": "https://club.steam250.com/app/4001890",
+          "id": null
+        },
+        {
+          "position": 114,
+          "label": "Hades II",
+          "link": "https://club.steam250.com/app/1145350",
+          "id": null
+        },
+        {
+          "position": 115,
+          "label": "Brotato",
+          "link": "https://club.steam250.com/app/1942280",
+          "id": null
+        },
+        {
+          "position": 116,
+          "label": "Counter-Strike 2",
+          "link": "https://club.steam250.com/app/730",
+          "id": null
+        },
+        {
+          "position": 117,
+          "label": "Cookie Clicker",
+          "link": "https://club.steam250.com/app/1454400",
+          "id": null
+        },
+        {
+          "position": 118,
+          "label": "Kenshi",
+          "link": "https://club.steam250.com/app/233860",
+          "id": null
+        },
+        {
+          "position": 119,
+          "label": "BattleBlock Theater®",
+          "link": "https://club.steam250.com/app/238460",
+          "id": null
+        },
+        {
+          "position": 120,
+          "label": "Resident Evil 7 Biohazard",
+          "link": "https://club.steam250.com/app/418370",
+          "id": null
+        },
+        {
+          "position": 121,
+          "label": "Black Mesa",
+          "link": "https://club.steam250.com/app/362890",
+          "id": null
+        },
+        {
+          "position": 122,
+          "label": "INSIDE",
+          "link": "https://club.steam250.com/app/304430",
+          "id": null
+        },
+        {
+          "position": 123,
+          "label": "VPet-Simulator",
+          "link": "https://club.steam250.com/app/1920960",
+          "id": null
+        },
+        {
+          "position": 124,
+          "label": "WEBFISHING",
+          "link": "https://club.steam250.com/app/3146520",
+          "id": null
+        },
+        {
+          "position": 125,
+          "label": "The Elder Scrolls V: Skyrim Special Edition",
+          "link": "https://club.steam250.com/app/489830",
+          "id": null
+        },
+        {
+          "position": 126,
+          "label": "Batman: Arkham Asylum Game of the Year Edition",
+          "link": "https://club.steam250.com/app/35140",
+          "id": null
+        },
+        {
+          "position": 127,
+          "label": "Kingdom Come: Deliverance II",
+          "link": "https://club.steam250.com/app/1771300",
+          "id": null
+        },
+        {
+          "position": 128,
+          "label": "Ravenfield",
+          "link": "https://club.steam250.com/app/636480",
+          "id": null
+        },
+        {
+          "position": 129,
+          "label": "Outer Wilds",
+          "link": "https://club.steam250.com/app/753640",
+          "id": null
+        },
+        {
+          "position": 130,
+          "label": "GRIS",
+          "link": "https://club.steam250.com/app/683320",
+          "id": null
+        },
+        {
+          "position": 131,
+          "label": "Age of Empires II (Retired)",
+          "link": "https://club.steam250.com/app/221380",
+          "id": null
+        },
+        {
+          "position": 132,
+          "label": "HoloCure - Save the Fans!",
+          "link": "https://club.steam250.com/app/2420510",
+          "id": null
+        },
+        {
+          "position": 133,
+          "label": "Buckshot Roulette",
+          "link": "https://club.steam250.com/app/2835570",
+          "id": null
+        },
+        {
+          "position": 134,
+          "label": "Unturned",
+          "link": "https://club.steam250.com/app/304930",
+          "id": null
+        },
+        {
+          "position": 135,
+          "label": "To the Moon",
+          "link": "https://club.steam250.com/app/206440",
+          "id": null
+        },
+        {
+          "position": 136,
+          "label": "METAL GEAR RISING: REVENGEANCE",
+          "link": "https://club.steam250.com/app/235460",
+          "id": null
+        },
+        {
+          "position": 137,
+          "label": "A Hat in Time",
+          "link": "https://club.steam250.com/app/253230",
+          "id": null
+        },
+        {
+          "position": 138,
+          "label": "Dressmaker",
+          "link": "https://club.steam250.com/app/4019220",
+          "id": null
+        },
+        {
+          "position": 139,
+          "label": "Rise of the Tomb Raider™",
+          "link": "https://club.steam250.com/app/391220",
+          "id": null
+        },
+        {
+          "position": 140,
+          "label": "My Summer Car",
+          "link": "https://club.steam250.com/app/516750",
+          "id": null
+        },
+        {
+          "position": 141,
+          "label": "Batman: Arkham City - Game of the Year Edition",
+          "link": "https://club.steam250.com/app/200260",
+          "id": null
+        },
+        {
+          "position": 142,
+          "label": "Volcano Princess",
+          "link": "https://club.steam250.com/app/1669980",
+          "id": null
+        },
+        {
+          "position": 143,
+          "label": "Mirror",
+          "link": "https://club.steam250.com/app/644560",
+          "id": null
+        },
+        {
+          "position": 144,
+          "label": "Broforce",
+          "link": "https://club.steam250.com/app/274190",
+          "id": null
+        },
+        {
+          "position": 145,
+          "label": "Little Nightmares",
+          "link": "https://club.steam250.com/app/424840",
+          "id": null
+        },
+        {
+          "position": 146,
+          "label": "The Planet Crafter",
+          "link": "https://club.steam250.com/app/1284190",
+          "id": null
+        },
+        {
+          "position": 147,
+          "label": "Left 4 Dead",
+          "link": "https://club.steam250.com/app/500",
+          "id": null
+        },
+        {
+          "position": 148,
+          "label": "Content Warning",
+          "link": "https://club.steam250.com/app/2881650",
+          "id": null
+        },
+        {
+          "position": 149,
+          "label": "ENA: Dream BBQ",
+          "link": "https://club.steam250.com/app/2134320",
+          "id": null
+        },
+        {
+          "position": 150,
+          "label": "PRAGMATA",
+          "link": "https://club.steam250.com/app/3357650",
+          "id": null
+        },
+        {
+          "position": 151,
+          "label": "Senren＊Banka",
+          "link": "https://club.steam250.com/app/1144400",
+          "id": null
+        },
+        {
+          "position": 152,
+          "label": "Muck",
+          "link": "https://club.steam250.com/app/1625450",
+          "id": null
+        },
+        {
+          "position": 153,
+          "label": "Blade and Sorcery",
+          "link": "https://club.steam250.com/app/629730",
+          "id": null
+        },
+        {
+          "position": 154,
+          "label": "Firework",
+          "link": "https://club.steam250.com/app/1288310",
+          "id": null
+        },
+        {
+          "position": 155,
+          "label": "Phoenix Wright: Ace Attorney Trilogy",
+          "link": "https://club.steam250.com/app/787480",
+          "id": null
+        },
+        {
+          "position": 156,
+          "label": "STAR WARS™ Empire at War - Gold Pack",
+          "link": "https://club.steam250.com/app/32470",
+          "id": null
+        },
+        {
+          "position": 157,
+          "label": "Chants of Sennaar",
+          "link": "https://club.steam250.com/app/1931770",
+          "id": null
+        },
+        {
+          "position": 158,
+          "label": "The Wolf Among Us",
+          "link": "https://club.steam250.com/app/250320",
+          "id": null
+        },
+        {
+          "position": 159,
+          "label": "Noita",
+          "link": "https://club.steam250.com/app/881100",
+          "id": null
+        },
+        {
+          "position": 160,
+          "label": "CarX Drift Racing Online",
+          "link": "https://club.steam250.com/app/635260",
+          "id": null
+        },
+        {
+          "position": 161,
+          "label": "Halo: The Master Chief Collection",
+          "link": "https://club.steam250.com/app/976730",
+          "id": null
+        },
+        {
+          "position": 162,
+          "label": "Enter the Gungeon",
+          "link": "https://club.steam250.com/app/311690",
+          "id": null
+        },
+        {
+          "position": 163,
+          "label": "PowerWash Simulator",
+          "link": "https://club.steam250.com/app/1290000",
+          "id": null
+        },
+        {
+          "position": 164,
+          "label": "SANABI",
+          "link": "https://club.steam250.com/app/1562700",
+          "id": null
+        },
+        {
+          "position": 165,
+          "label": "Crime Scene Cleaner",
+          "link": "https://club.steam250.com/app/1040200",
+          "id": null
+        },
+        {
+          "position": 166,
+          "label": "Beat Saber",
+          "link": "https://club.steam250.com/app/620980",
+          "id": null
+        },
+        {
+          "position": 167,
+          "label": "Assetto Corsa",
+          "link": "https://club.steam250.com/app/244210",
+          "id": null
+        },
+        {
+          "position": 168,
+          "label": "BioShock Infinite: Legacy Edition",
+          "link": "https://club.steam250.com/app/8870",
+          "id": null
+        },
+        {
+          "position": 169,
+          "label": "PAYDAY 2",
+          "link": "https://club.steam250.com/app/218620",
+          "id": null
+        },
+        {
+          "position": 170,
+          "label": "Saints Row: The Third",
+          "link": "https://club.steam250.com/app/55230",
+          "id": null
+        },
+        {
+          "position": 171,
+          "label": "Supermarket Together",
+          "link": "https://club.steam250.com/app/2709570",
+          "id": null
+        },
+        {
+          "position": 172,
+          "label": "Megabonk",
+          "link": "https://club.steam250.com/app/3405340",
+          "id": null
+        },
+        {
+          "position": 173,
+          "label": "Touhou Mystia's Izakaya",
+          "link": "https://club.steam250.com/app/1584090",
+          "id": null
+        },
+        {
+          "position": 174,
+          "label": "TCG Card Shop Simulator",
+          "link": "https://club.steam250.com/app/3070070",
+          "id": null
+        },
+        {
+          "position": 175,
+          "label": "Fields of Mistria",
+          "link": "https://club.steam250.com/app/2142790",
+          "id": null
+        },
+        {
+          "position": 176,
+          "label": "House Flipper",
+          "link": "https://club.steam250.com/app/613100",
+          "id": null
+        },
+        {
+          "position": 177,
+          "label": "FTL: Faster Than Light",
+          "link": "https://club.steam250.com/app/212680",
+          "id": null
+        },
+        {
+          "position": 178,
+          "label": "Abiotic Factor",
+          "link": "https://club.steam250.com/app/427410",
+          "id": null
+        },
+        {
+          "position": 179,
+          "label": "Resident Evil 4 (2005)",
+          "link": "https://club.steam250.com/app/254700",
+          "id": null
+        },
+        {
+          "position": 180,
+          "label": "The Walking Dead: The Telltale Definitive Series",
+          "link": "https://club.steam250.com/app/1449690",
+          "id": null
+        },
+        {
+          "position": 181,
+          "label": "Hollow Knight: Silksong",
+          "link": "https://club.steam250.com/app/1030300",
+          "id": null
+        },
+        {
+          "position": 182,
+          "label": "Half-Life 2: Episode Two",
+          "link": "https://club.steam250.com/app/420",
+          "id": null
+        },
+        {
+          "position": 183,
+          "label": "Stick Fight: The Game",
+          "link": "https://club.steam250.com/app/674940",
+          "id": null
+        },
+        {
+          "position": 184,
+          "label": "Sheepy: A Short Adventure",
+          "link": "https://club.steam250.com/app/1568400",
+          "id": null
+        },
+        {
+          "position": 185,
+          "label": "DREDGE",
+          "link": "https://club.steam250.com/app/1562430",
+          "id": null
+        },
+        {
+          "position": 186,
+          "label": "VA-11 Hall-A: Cyberpunk Bartender Action",
+          "link": "https://club.steam250.com/app/447530",
+          "id": null
+        },
+        {
+          "position": 187,
+          "label": "Your Only Move Is HUSTLE",
+          "link": "https://club.steam250.com/app/2212330",
+          "id": null
+        },
+        {
+          "position": 188,
+          "label": "A Short Hike",
+          "link": "https://club.steam250.com/app/1055540",
+          "id": null
+        },
+        {
+          "position": 189,
+          "label": "Ghost of Tsushima DIRECTOR'S CUT",
+          "link": "https://club.steam250.com/app/2215430",
+          "id": null
+        },
+        {
+          "position": 190,
+          "label": "Ori and the Blind Forest: Definitive Edition",
+          "link": "https://club.steam250.com/app/387290",
+          "id": null
+        },
+        {
+          "position": 191,
+          "label": "Crab Champions",
+          "link": "https://club.steam250.com/app/774801",
+          "id": null
+        },
+        {
+          "position": 192,
+          "label": "The Room",
+          "link": "https://club.steam250.com/app/288160",
+          "id": null
+        },
+        {
+          "position": 193,
+          "label": "Wobbly Life",
+          "link": "https://club.steam250.com/app/1211020",
+          "id": null
+        },
+        {
+          "position": 194,
+          "label": "SOMA",
+          "link": "https://club.steam250.com/app/282140",
+          "id": null
+        },
+        {
+          "position": 195,
+          "label": "DARK SOULS™: REMASTERED",
+          "link": "https://club.steam250.com/app/570940",
+          "id": null
+        },
+        {
+          "position": 196,
+          "label": "Rhythm Doctor",
+          "link": "https://club.steam250.com/app/774181",
+          "id": null
+        },
+        {
+          "position": 197,
+          "label": "Ultimate Chicken Horse",
+          "link": "https://club.steam250.com/app/386940",
+          "id": null
+        },
+        {
+          "position": 198,
+          "label": "Grim Dawn",
+          "link": "https://club.steam250.com/app/219990",
+          "id": null
+        },
+        {
+          "position": 199,
+          "label": "Frostpunk",
+          "link": "https://club.steam250.com/app/323190",
+          "id": null
+        },
+        {
+          "position": 200,
+          "label": "Killing Floor",
+          "link": "https://club.steam250.com/app/1250",
+          "id": null
+        },
+        {
+          "position": 201,
+          "label": "A Dance of Fire and Ice",
+          "link": "https://club.steam250.com/app/977950",
+          "id": null
+        },
+        {
+          "position": 202,
+          "label": "WorldBox - God Simulator",
+          "link": "https://club.steam250.com/app/1206560",
+          "id": null
+        },
+        {
+          "position": 203,
+          "label": "Farming Simulator 19",
+          "link": "https://club.steam250.com/app/787860",
+          "id": null
+        },
+        {
+          "position": 204,
+          "label": "Drunken Goddess Reflux",
+          "link": "https://club.steam250.com/app/4150720",
+          "id": null
+        },
+        {
+          "position": 205,
+          "label": "Everlasting Summer",
+          "link": "https://club.steam250.com/app/331470",
+          "id": null
+        },
+        {
+          "position": 206,
+          "label": "What Remains of Edith Finch",
+          "link": "https://club.steam250.com/app/501300",
+          "id": null
+        },
+        {
+          "position": 207,
+          "label": "Hi-Fi RUSH",
+          "link": "https://club.steam250.com/app/1817230",
+          "id": null
+        },
+        {
+          "position": 208,
+          "label": "Sleeping Dogs: Definitive Edition",
+          "link": "https://club.steam250.com/app/307690",
+          "id": null
+        },
+        {
+          "position": 209,
+          "label": "Stellar Blade™",
+          "link": "https://club.steam250.com/app/3489700",
+          "id": null
+        },
+        {
+          "position": 210,
+          "label": "Hotline Miami 2: Wrong Number",
+          "link": "https://club.steam250.com/app/274170",
+          "id": null
+        },
+        {
+          "position": 211,
+          "label": "Duck Game",
+          "link": "https://club.steam250.com/app/312530",
+          "id": null
+        },
+        {
+          "position": 212,
+          "label": "Doki Doki Literature Club Plus!",
+          "link": "https://club.steam250.com/app/1388880",
+          "id": null
+        },
+        {
+          "position": 213,
+          "label": "SCP: Secret Laboratory",
+          "link": "https://club.steam250.com/app/700330",
+          "id": null
+        },
+        {
+          "position": 214,
+          "label": "ATRI -My Dear Moments-",
+          "link": "https://club.steam250.com/app/1230140",
+          "id": null
+        },
+        {
+          "position": 215,
+          "label": "Far Far West",
+          "link": "https://club.steam250.com/app/3124540",
+          "id": null
+        },
+        {
+          "position": 216,
+          "label": "Disco Elysium - The Final Cut",
+          "link": "https://club.steam250.com/app/632470",
+          "id": null
+        },
+        {
+          "position": 217,
+          "label": "Sally Face - Episode One",
+          "link": "https://club.steam250.com/app/541570",
+          "id": null
+        },
+        {
+          "position": 218,
+          "label": "Starbound",
+          "link": "https://club.steam250.com/app/211820",
+          "id": null
+        },
+        {
+          "position": 219,
+          "label": "SILENT HILL 2",
+          "link": "https://club.steam250.com/app/2124490",
+          "id": null
+        },
+        {
+          "position": 220,
+          "label": "Arma 3",
+          "link": "https://club.steam250.com/app/107410",
+          "id": null
+        },
+        {
+          "position": 221,
+          "label": "DOOM Eternal",
+          "link": "https://club.steam250.com/app/782330",
+          "id": null
+        },
+        {
+          "position": 222,
+          "label": "METRO 2033 Redux",
+          "link": "https://club.steam250.com/app/286690",
+          "id": null
+        },
+        {
+          "position": 223,
+          "label": "Timberborn",
+          "link": "https://club.steam250.com/app/1062090",
+          "id": null
+        },
+        {
+          "position": 224,
+          "label": "Barotrauma",
+          "link": "https://club.steam250.com/app/602960",
+          "id": null
+        },
+        {
+          "position": 225,
+          "label": "Brick Rigs",
+          "link": "https://club.steam250.com/app/552100",
+          "id": null
+        },
+        {
+          "position": 226,
+          "label": "Ultimate Custom Night",
+          "link": "https://club.steam250.com/app/871720",
+          "id": null
+        },
+        {
+          "position": 227,
+          "label": "Return of the Obra Dinn",
+          "link": "https://club.steam250.com/app/653530",
+          "id": null
+        },
+        {
+          "position": 228,
+          "label": "Hogwarts Legacy",
+          "link": "https://club.steam250.com/app/990080",
+          "id": null
+        },
+        {
+          "position": 229,
+          "label": "Clone Drone in the Danger Zone",
+          "link": "https://club.steam250.com/app/597170",
+          "id": null
+        },
+        {
+          "position": 230,
+          "label": "Slay the Princess — The Pristine Cut",
+          "link": "https://club.steam250.com/app/1989270",
+          "id": null
+        },
+        {
+          "position": 231,
+          "label": "Days Gone",
+          "link": "https://club.steam250.com/app/1259420",
+          "id": null
+        },
+        {
+          "position": 232,
+          "label": "The Outlast Trials",
+          "link": "https://club.steam250.com/app/1304930",
+          "id": null
+        },
+        {
+          "position": 233,
+          "label": "SIGNALIS",
+          "link": "https://club.steam250.com/app/1262350",
+          "id": null
+        },
+        {
+          "position": 234,
+          "label": "There Is No Game: Wrong Dimension",
+          "link": "https://club.steam250.com/app/1240210",
+          "id": null
+        },
+        {
+          "position": 235,
+          "label": "Before Your Eyes",
+          "link": "https://club.steam250.com/app/1082430",
+          "id": null
+        },
+        {
+          "position": 236,
+          "label": "The Binding of Isaac",
+          "link": "https://club.steam250.com/app/113200",
+          "id": null
+        },
+        {
+          "position": 237,
+          "label": "Magical Girl Witch Trials",
+          "link": "https://club.steam250.com/app/3101040",
+          "id": null
+        },
+        {
+          "position": 238,
+          "label": "Persona 3 Reload",
+          "link": "https://club.steam250.com/app/2161700",
+          "id": null
+        },
+        {
+          "position": 239,
+          "label": "Besiege",
+          "link": "https://club.steam250.com/app/346010",
+          "id": null
+        },
+        {
+          "position": 240,
+          "label": "Gunfire Reborn",
+          "link": "https://club.steam250.com/app/1217060",
+          "id": null
+        },
+        {
+          "position": 241,
+          "label": "Darkest Dungeon®",
+          "link": "https://club.steam250.com/app/262060",
+          "id": null
+        },
+        {
+          "position": 242,
+          "label": "Shelldiver",
+          "link": "https://club.steam250.com/app/3862670",
+          "id": null
+        },
+        {
+          "position": 243,
+          "label": "Just Shapes & Beats",
+          "link": "https://club.steam250.com/app/531510",
+          "id": null
+        },
+        {
+          "position": 244,
+          "label": "Rust",
+          "link": "https://club.steam250.com/app/252490",
+          "id": null
+        },
+        {
+          "position": 245,
+          "label": "Pineapple on pizza",
+          "link": "https://club.steam250.com/app/2263010",
+          "id": null
+        },
+        {
+          "position": 246,
+          "label": "The Walking Dead: Season Two",
+          "link": "https://club.steam250.com/app/261030",
+          "id": null
+        },
+        {
+          "position": 247,
+          "label": "Danganronpa: Trigger Happy Havoc",
+          "link": "https://club.steam250.com/app/413410",
+          "id": null
+        },
+        {
+          "position": 248,
+          "label": "Cities: Skylines",
+          "link": "https://club.steam250.com/app/255710",
+          "id": null
+        },
+        {
+          "position": 249,
+          "label": "The Elder Scrolls IV: Oblivion® Game of the Year Edition (2009)",
+          "link": "https://club.steam250.com/app/22330",
+          "id": null
+        },
+        {
+          "position": 250,
+          "label": "Plague Inc: Evolved",
+          "link": "https://club.steam250.com/app/246620",
+          "id": null
+        }
+      ]
+    }
+  },
+  "catalog": {},
+  "unavailable": {
+    "metacritic": "Verified current chart export not available",
+    "ign": "Verified current chart export not available",
+    "gamefaqs": "Verified current chart export not available",
+    "glitchwave": "Verified current chart export not available",
+    "backloggd": "Verified current chart export not available",
+    "mobygames": "Verified current chart export not available"
+  }
+}
