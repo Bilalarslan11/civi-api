@@ -2,7 +2,7 @@
 
 Use a fresh working directory outside the repository for each observation.
 Run `python3 scripts/collect-charts.py /tmp/charts-DATE`. Steam250 and
-OpenCritic are collected directly. For each missing chart, supply an authorized
+OpenCritic are collected directly. For each missing chart, try its current public chart or supply an authorized
 export in that directory named metacritic.json, ign.json, gamefaqs.json,
 glitchwave.json, backloggd.json or mobygames.json. Use the actual observation
 date, the public all-time chart URL and its displayed order. Never save cookies,
@@ -28,9 +28,14 @@ Commit rankings/current.json with the dated inputs and results. Git history
 preserves prior snapshots. A null file selects the historical list until the
 first complete refresh.
 
-The first 100 unique IDs per chart earn 100 down to 1. Other IDs earn zero.
-Divide by eight and break exact ties by ascending IGDB ID. Each result stores
-the raw position, deduplicated rank and points for each chart.
+The first 100 unique IDs per verified chart earn 100 down to 1. Other IDs earn zero only for verified charts.
+If a source is inaccessible or cannot be verified through its 100th distinct eligible game, remove that source from
+the candidate's charts and record its specific reason in `unavailable`. At least two complete, current charts must remain.
+Divide by the number of verified charts (eight when all are available) and break exact ties by ascending IGDB ID.
+Unavailable source contributions have null points, not zero. Each result stores the raw position, deduplicated rank
+and points for each chart. The snapshot and API disclose included sources, excluded sources, dates and coverage.
+Attempt all eight every refresh; restore sources automatically once fully verified. Never overwrite historical observation dates.
+The legacy hardcoded list is explicitly marked historical-unverified until a verified snapshot is published.
 
 ## Deployment verification
 

@@ -20,6 +20,15 @@ for (let attempt = 1; attempt <= 6; attempt++) {
     if (!response.ok) throw new Error("Ranking API returned HTTP " + response.status);
     const { meta, games } = await response.json();
     assert.equal(meta.total, 100);
+    if (snapshot?.coverage) {
+      assert.equal(meta.coverage.count, snapshot.coverage.count);
+      assert.equal(meta.coverage.total, 8);
+      assert.deepEqual(meta.coverage.included, snapshot.coverage.included);
+      assert.deepEqual(meta.coverage.unavailable, snapshot.coverage.unavailable);
+      assert.equal(meta.coverage.state, snapshot.coverage.complete ? "complete" : "partial");
+    } else if (!snapshot) {
+      assert.equal(meta.coverage.state, "historical-unverified");
+    }
     assert.deepEqual(meta.missing, []);
     assert.equal(games.length, 100);
     assert.equal(new Set(games.map(game => game.id)).size, 100);

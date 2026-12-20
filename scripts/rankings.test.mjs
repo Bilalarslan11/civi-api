@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { calculate } from "./rankings.mjs";
+import { calculate, coverage } from "./rankings.mjs";
 
 function fixture() {
   const catalog = {};
@@ -58,4 +58,37 @@ test("reject edition errors and preserve the original and remake", () => {
   assert.throws(() => calculate(charts, catalog), /Wrong identity/);
   catalog[5] = { title: "Umineko: When They Cry - Saku", year: 2019 };
   assert.throws(() => calculate(charts, catalog), /Unrelated/);
+});
+
+test("partial consensus excludes unavailable sources instead of treating them as zero", () => {
+  const { charts, catalog } = fixture();
+  const unavailable = {};
+  for (const name of ["ign", "gamefaqs", "glitchwave", "backloggd"]) {
+    delete charts[name];
+    unavailable[name] = "Unavailable";
+  }
+  const results = calculate(charts, catalog, new Date(), unavailable);
+  assert.equal(coverage(charts, unavailable).count, 4);
+  assert.equal(results[0].score, 100);
+  assert.equal(results[0].contributions.glitchwave.points, null);
+  charts.opencritic.entries[99].id = 101;
+  catalog[101] = {title: "New game", year: 2020};
+  const next = calculate(charts, catalog, new Date(), unavailable);
+  assert.equal(next.find(g => g.id === 101).score, 0.25);
+  assert.equal(next.find(g => g.id === 101).contributions.steam250.points, 0);
+  assert.throws(() => calculate(charts, catalog, new Date(), {}), /explicit unavailable/);
+  charts.steam250.entries.pop();
+  assert.throws(() => calculate(charts, catalog, new Date(), unavailable), /100 distinct/);
+});
+test("restoring a chart automatically changes the denominator and coverage", () => {
+  const { charts, catalog } = fixture();
+  const ign = charts.ign;
+  delete charts.ign;
+  const unavailable = {ign: "Unavailable"};
+  assert.equal(coverage(charts, unavailable).count, 7);
+  assert.equal(calculate(charts, catalog, new Date(), unavailable)[0].contributions.ign.points, null);
+  charts.ign = ign;
+  assert.equal(coverage(charts).count, 8);
+  assert.equal(calculate(charts, catalog)[0].contributions.ign.points, 100);
+  assert.throws(() => coverage({ign}, Object.fromEntries(Object.keys(charts).filter(n => n !== "ign").map(n => [n, "Unavailable"]))), /At least two/);
 });

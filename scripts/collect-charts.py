@@ -54,12 +54,14 @@ def collect(directory):
     directory.mkdir(parents=True, exist_ok=True)
     previous = json.loads(Path("rankings/current.json").read_text()) or {}
     charts = {}
+    unavailable = {}
     for source in SOURCES:
         path = directory / (source + ".json")
         if path.exists():
             charts[source] = json.loads(path.read_text())
             continue
         if source not in ("steam250", "opencritic"):
+            unavailable[source] = "Verified current chart export not available"
             print("Export required:", source)
             continue
         try:
@@ -68,6 +70,7 @@ def collect(directory):
                 raise ValueError("Incomplete or repeated page")
         except (ValueError, URLError, TimeoutError) as error:
             print(source, error)
+            unavailable[source] = "Chart retrieval or completeness check failed"
             continue
         prior = previous.get("charts", {}).get(source, {}).get("entries", [])
         known = {(row["link"], row["label"]): row["id"] for row in prior if row.get("link")}
@@ -81,9 +84,10 @@ def collect(directory):
     catalog = directory / "catalog.json"
     if not catalog.exists():
         catalog.write_text(json.dumps(previous.get("catalog", {}), indent=2, ensure_ascii=False))
-    if len(charts) != len(SOURCES):
-        sys.exit("Missing source exports. No ranking generated.")
-    data = {"charts": charts, "catalog": json.loads(catalog.read_text())}
+    if len(charts) < 2:
+        sys.exit("Fewer than two chart exports available. No ranking generated.")
+    data = {"charts": charts, "catalog": json.loads(catalog.read_text()), "unavailable": unavailable}
+    print("Candidate:", len(charts), "of", len(SOURCES), "charts; review all IDs and exclude any unverified chart before scoring.")
     (directory / "candidate.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
 
 

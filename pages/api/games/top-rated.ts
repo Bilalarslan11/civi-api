@@ -148,7 +148,18 @@ const LEGACY_GAMES: TopGameSpec[] = [
 ];
 
 type PublishedGame = Pick<TopGameSpec, "rank" | "title" | "year" | "score"> & { id: number };
-const published = (snapshot as { results: PublishedGame[] } | null)?.results.slice(0, 100);
+interface PublishedSnapshot {
+  results: PublishedGame[];
+  charts: Record<string, {date: string}>;
+  coverage?: {included: string[]; unavailable: Record<string, string>; count: number; total: number; complete: boolean};
+}
+const rankingSnapshot = snapshot as PublishedSnapshot | null;
+const published = rankingSnapshot?.results.slice(0, 100);
+const rankingCoverage = rankingSnapshot
+  ? {...(rankingSnapshot.coverage ?? {included: Object.keys(rankingSnapshot.charts), unavailable: {}, count: 8, total: 8, complete: true}),
+     state: rankingSnapshot.coverage?.complete === false ? "partial" : "complete",
+     dates: Object.fromEntries(Object.entries(rankingSnapshot.charts).map(([name, chart]) => [name, chart.date]))}
+  : {state: "historical-unverified", included: [], unavailable: {}, count: 0, total: 8, complete: false, dates: {}};
 const fields = "fields id,name,first_release_date,version_parent,total_rating,total_rating_count,rating,rating_count,cover.url;";
 
 let cache: { games: RankedGame[]; missing: string[]; expiresAt: number } | null = null;
@@ -352,9 +363,11 @@ export default async function handler(
 
     return res.status(200).json({
       meta: {
-        source:
-          "Consensus Top 100 from Metacritic, OpenCritic, IGN, Steam250, GameFAQs, Glitchwave, Backloggd and MobyGames",
-        ranking: "100 points for #1 down to 1 point for #100; absent = 0",
+        source: rankingCoverage.state === "historical-unverified"
+          ? "Historical Top 100 (current source coverage unverified)"
+          : "Consensus Top 100 from " + rankingCoverage.count + "/8 verified charts: " + rankingCoverage.included.join(", "),
+        ranking: "100 points for #1 down to 1 point for #100; verified absence = 0; unavailable charts excluded from the average",
+        coverage: rankingCoverage,
         total: cache.games.length,
         missing: cache.missing,
       },
