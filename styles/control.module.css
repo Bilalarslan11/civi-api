@@ -132,3 +132,41 @@
 @media (max-width:760px){.frame{padding:0 16px}.header{min-height:62px;gap:8px}.brand{gap:7px}.brandMark{height:29px;width:29px;font-size:20px;border-radius:9px}.brand strong{font-size:23px}.brandSub,.secure{display:none}.headerRight{gap:10px}.secondary{padding:7px 10px;font-size:12px}.intro{display:block;margin:28px 0 19px}.intro h1{font-size:54px}.subtitle{font-size:14px;margin-top:9px}.summary{margin-top:20px;width:100%}.summary>div{flex:1;padding:0 12px}.summary>div:first-child{padding-left:0;border-left:0}.workspace{grid-template-columns:1fr}.mapStage{min-height:380px}.mapCard{min-height:460px}.detailCard{min-height:340px;max-height:none}.detailBody{overflow:visible}.mapHeader p{font-size:11px}.capture{font-size:11px;padding:8px 10px}.node{min-width:94px;padding:7px;gap:5px}.nodeIcon{height:24px;width:24px;font-size:15px}.nodeText b{font-size:10px}.nodeText small{font-size:9px}.centerLabel b{font-size:17px}.centerLabel span{font-size:19px}.centerLabel small{font-size:8px}.footer{display:block}.footer span{display:block;margin-bottom:8px}.syncNotice{font-size:11px}.syncNotice button{font-size:10px}}
 @media (max-width:365px){.mapStage{min-height:340px}.node{min-width:77px;gap:4px;padding:6px}.nodeIcon{width:22px;height:24px;font-size:13px}.nodeText b{font-size:9px}.nodeText small{font-size:8px}.mapFooter{font-size:9px}.intro h1{font-size:48px}}
 @media (prefers-reduced-motion: reduce){.shell *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.mapControls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.mapToggle{background:#ffffff08;border:1px solid #ffffff20;border-radius:8px;color:#c3d1e6;padding:8px 11px;font-size:12px;white-space:nowrap}
+.mapToggle[aria-pressed="true"]{background:#a99aff21;border-color:#a99aff6a;color:#e3ddff}
+.connections{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;margin:16px 18px 3px}
+.mapLegend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#aab3cf;margin:0 6px 12px}
+.mapLegend span:last-child{margin-left:auto}
+.graphScroll{overflow:auto;max-height:490px;flex:1;scrollbar-width:thin;scrollbar-color:#414662 transparent}
+.graphGrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(125px,1fr));gap:20px;min-width:575px;padding:8px 7px 25px;align-items:start}
+.linkCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.graphLane{min-width:0;display:flex;flex-direction:column;gap:12px;position:relative}
+.graphLane h3{margin:0 0 7px;font-size:13px;font-weight:650;position:relative;z-index:1}
+.graphNode{position:relative;z-index:1;border:1px solid #ffffff22;border-radius:12px;padding:12px 10px;background:linear-gradient(145deg,#22273d,#11182c);color:#e9ecff;display:flex;flex-direction:column;gap:7px;min-height:73px;text-align:left;overflow-wrap:anywhere;box-shadow:0 8px 20px #0005}
+.graphNode:hover,.graphNode[data-selected="true"]{border-color:#b4f6c4;background:linear-gradient(145deg,#293b42,#121d2b)}
+.graphNode strong{font-size:12px;line-height:1.35;font-weight:650}
+.graphNode small,.graphEmpty{font-size:10px;color:#aab4ca;margin:0}
+.goalCard{border-color:#b5f87836;background:linear-gradient(145deg,#b5f87808,#15192b90)}
+.progressHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 7px;color:#d9e8cb;font-size:11px}
+.progressHeader strong{font-size:12px;font-variant-numeric:tabular-nums;color:#c4f6a0}
+.progressTrack{height:7px;background:#ffffff13;border-radius:12px;overflow:hidden}
+.progressTrack span{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,#6de1a7,#b8f57a);transition:width .25s ease}
+.milestones{list-style:none;padding:0;margin:13px 0 0;display:flex;flex-direction:column;gap:10px}
+.milestones li{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.milestoneIcon{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:7px;background:#ffffff0b;color:#b9c3d9;font-size:12px}
+.milestones li[data-state="achieved"] .milestoneIcon{background:#96e79e1b;color:#a5efba}
+.milestones li[data-state="next"] .milestoneIcon{background:#ffbb6c21;color:#ffca89}
+.milestoneCopy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.milestoneCopy strong{font-size:12px;line-height:1.35;font-weight:600;color:#e4e6f4}
+.milestoneCopy small{font-size:11px;line-height:1.45;color:#a3aec5;overflow-wrap:anywhere}
+.nextStep{border:1px solid #ffbd792a;border-radius:10px;background:#ffb66c0b;padding:10px;margin-top:12px;font-size:12px;display:flex;flex-direction:column;gap:7px}
+.nextStep b{color:#ffd2a0;font-size:11px}
+.nextStep button{align-self:flex-start;border:1px solid #ffbd794a;color:#ffce9d;background:#ffb66c10;border-radius:7px;padding:7px 10px;font-size:11px}
+.entry[data-focused="true"]{border-color:var(--accent);box-shadow:0 0 15px color-mix(in srgb,var(--accent) 15%,transparent)}
+.systemIssue{display:block;width:100%;text-align:left;background:#eeb16a0c;color:#edc493;border:1px solid #eeb16a30;border-radius:9px;padding:10px 11px;margin:0 0 14px;font-size:12px;line-height:1.45}
+.autoProject{border-left:2px solid #83d6de60}
+@media(max-width:760px){.connections{margin:14px 10px}.graphGrid{min-width:550px}.graphScroll{max-height:410px}.mapControls{gap:5px}.mapToggle{font-size:11px;padding:7px 8px}}
+.reportContext{font-size:11px;color:#aab8d5;margin:7px 0}
+.reportContext summary{cursor:pointer}

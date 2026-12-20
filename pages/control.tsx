@@ -1,13 +1,13 @@
 import Head from "next/head";
 import { useCallback, useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
 import AtlasCanvas, { orbitNodes } from "../components/AtlasCanvas";
-import type { ControlReport } from "../lib/controlCenter";
+import AtlasConnections from "../components/AtlasConnections";
+import { goalPlan, relationshipLinks, triage, type MonitorSource, type Milestone } from "../lib/atlasProgress";
 import type { AtlasDraft, AtlasEntry, AtlasKind } from "../lib/atlas";
 import styles from "../styles/control.module.css";
 
 type Category = AtlasKind | "automations";
-type Freshness = "fresh" | "stale" | "not-connected";
-interface Source { id: string; name: string; area: string; staleHours: number; report: ControlReport | null; freshness: Freshness }
+type Source = MonitorSource;
 interface Dashboard {
     checkedAt: string;
     reportStoreAvailable: boolean;
@@ -45,6 +45,11 @@ export default function ControlCenter() {
     const [games,setGames] = useState<{playing:number;completed:number;quit:number}|null>(null);
     const [gamesError,setGamesError] = useState("");
     const [loadingGames,setLoadingGames] = useState(false);
+    const [mapView,setMapView] = useState<"universe"|"connections">("universe");
+    const [focusedEntry,setFocusedEntry] = useState<string|null>(null);
+    const [reviewing,setReviewing] = useState<string|null>(null);
+    const [reviewError,setReviewError] = useState("");
+    const [showReviewed,setShowReviewed] = useState(false);
 
     const refresh = useCallback(async () => {
         setRefreshing(true);
@@ -74,8 +79,8 @@ export default function ControlCenter() {
     },[session,refresh]);
 
     const connected = data?.sources.filter(source=>source.report).length??0;
-    const stale = data?.sources.filter(source=>source.freshness==="stale").length??0;
-    const attention = useMemo(()=>data?.reportStoreAvailable?data.sources.filter(source=>source.report&&(source.report.status==="action"||source.report.status==="blocked"||source.freshness==="stale")):[],[data]);
+    const {decisions:attention,issues,reviewed} = useMemo(()=>triage(data?.sources??[],!!data?.reportStoreAvailable),[data]);
+    const links = useMemo(()=>overviewAvailable?relationshipLinks(entries):[],[entries,overviewAvailable]);
     const counts = useMemo(()=>({
         thoughts:entries.filter(e=>e.kind==="thoughts"&&active(e)).length,
         goals:entries.filter(e=>e.kind==="goals"&&active(e)).length,
@@ -90,13 +95,50 @@ export default function ControlCenter() {
     const autoConnected = data?.reportStoreAvailable ? connected+"/"+data.sources.length : "—";
 
     function choose(category:Category) {
-        setSelection(category);setDraft(null);setEditing(null);setSaveError("");setIncludeInactive(false);
+        setSelection(category);setDraft(null);setEditing(null);setSaveError("");setIncludeInactive(false);setFocusedEntry(null);
     }
+    function focus(entry:AtlasEntry) {
+        choose(entry.kind);
+        setFocusedEntry(entry.id);
+        if(entry.state!=="active")setIncludeInactive(true);
+    }
+    useEffect(()=>{
+        if(focusedEntry)document.getElementById("entry-"+focusedEntry)?.scrollIntoView({block:"nearest",behavior:"instant"});
+    },[focusedEntry]);
     function create(kind:AtlasKind=selection==="automations"?"thoughts":selection) {
         setEditing(null);setDraft(draftFor(kind));setSaveError("");
     }
     function edit(entry:AtlasEntry) {
         setEditing(entry);setDraft({kind:entry.kind,title:entry.title,detail:entry.detail,state:entry.state,linkedTo:entry.linkedTo});setSaveError("");
+    }
+    function runMilestone(item:Milestone,goal:AtlasEntry) {
+        if(item.target==="map"){setMapView("connections");return;}
+        if(item.target==="automations"||item.target==="decisions"){choose(item.target);return;}
+        if(item.target==="link"&&item.entryId){
+            const thought=entries.find(e=>e.id===item.entryId);
+            if(!thought)return;
+            choose(thought.kind);
+            edit(thought);
+            const suggestion=links.find(l=>l.from===thought.id&&l.suggested);
+            if(suggestion)setDraft(old=>old?{...old,linkedTo:suggestion.to}:old);
+            return;
+        }
+        if(item.target==="project"){
+            const project=entries.find(e=>e.id===item.entryId);
+            if(project){focus(project);return;}
+            choose("projects");setDraft({...draftFor("projects"),linkedTo:goal.id});
+        }
+    }
+    async function review(source:Source) {
+        if(!source.report)return;
+        setReviewing(source.id);setReviewError("");
+        try {
+            const response=await fetch("/api/control/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sourceId:source.id,observedAt:source.report.observedAt})});
+            if(!response.ok)throw new Error();
+            setData(old=>old?{...old,sources:old.sources.map(item=>item.id===source.id&&item.report?.observedAt===source.report?.observedAt?{...item,reviewed:true}:item)}:old);
+            await refresh();
+        } catch {setReviewError("Could not save your review. Refresh and retry.");}
+        finally {setReviewing(null);}
     }
     async function persist(value:AtlasDraft,id?:string) {
         setSaving(true);setSaveError("");
@@ -135,17 +177,17 @@ export default function ControlCenter() {
                 <div className={styles.intro}>
                     <div><p className={styles.overline}>YOUR PERSONAL COMMAND CENTER</p><h1>Your universe<span>.</span></h1><p className={styles.subtitle}>One place for your thoughts, ambitions and delegated work.</p></div>
                     <div className={styles.summary}>
-                        <div><span>Open items</span><strong>{overviewAvailable?entries.filter(active).length:"—"}</strong></div>
+                        <div><span>Active goals</span><strong>{overviewAvailable?counts.goals:"—"}</strong></div>
                         <div><span>Connected</span><strong>{autoConnected}</strong></div>
-                        <div className={styles.attentionMetric}><span>Needs attention</span><strong>{data?.reportStoreAvailable&&overviewAvailable?counts.decisions:"—"}</strong></div>
+                        <div className={styles.attentionMetric}><span>Needs your decision</span><strong>{data?.reportStoreAvailable&&overviewAvailable?counts.decisions:"—"}</strong></div>
                     </div>
                 </div>
                 {error&&<p role="alert" className={styles.notice}>{error}</p>}
                 {data&&!isBridgeHealthy&&<div className={styles.syncNotice}><span className={styles.statusDot}/><span><b>Automatic report sync incomplete.</b> Stored reports remain visible; absence of reports does not mean all clear.</span><button onClick={()=>choose("automations")}>Inspect ↗</button></div>}
                 <div className={styles.workspace}>
                     <section className={styles.mapCard} aria-label="Interactive mind map">
-                        <div className={styles.mapHeader}><div><span className={styles.liveTag}><i/>YOUR MAP</span><p>Select a constellation to focus.</p></div><button className={styles.capture} onClick={()=>create("thoughts")} disabled={!overviewAvailable}>＋ Capture thought</button></div>
-                        <div className={styles.mapStage}>
+                        <div className={styles.mapHeader}><div><span className={styles.liveTag}><i/>YOUR MAP</span><p>{mapView==="universe"?"Select a constellation to focus.":"Explore individual entries and their relationships."}</p></div><div className={styles.mapControls}><button className={styles.mapToggle} aria-pressed={mapView==="connections"} onClick={()=>setMapView(view=>view==="universe"?"connections":"universe")} disabled={!overviewAvailable}>{mapView==="universe"?"🧠 Ideas & links":"✦ Universe"}</button><button className={styles.capture} onClick={()=>create("thoughts")} disabled={!overviewAvailable}>＋ Capture thought</button></div></div>
+                        {mapView==="connections"?<AtlasConnections entries={overviewAvailable?entries:[]} links={links} selected={focusedEntry} onSelect={focus}/>:<div className={styles.mapStage}>
                             <AtlasCanvas selected={selection}/>
                             <div className={styles.centerLabel}><span>✦</span><b>YOU</b><small>ATLAS</small></div>
                             {orbitNodes.map(node=>{
@@ -157,7 +199,7 @@ export default function ControlCenter() {
                                     <span className={styles.nodeIcon}>{meta.icon}</span><span className={styles.nodeText}><b>{meta.label}</b><small>{count} {node.id==="automations"?"connected":"open"}</small></span>
                                 </button>;
                             })}
-                        </div>
+                        </div>}
                         <div className={styles.mapFooter}><span><i/>Live overview · {data?formatDate(data.checkedAt):"Awaiting update"}</span><span>Azure · private</span></div>
                     </section>
                     <section className={styles.detailCard} style={styleColor(selected.color)} aria-label={selected.label}>
@@ -177,34 +219,52 @@ export default function ControlCenter() {
                                 {saveError&&<p role="alert" className={styles.formError}>{saveError}</p>}
                                 <button className={styles.primary} type="submit" disabled={saving||!draft.title.trim()}>{saving?"Saving…":"Save to Atlas"}</button>
                             </form>:selection==="automations"?<>
-                                <div className={styles.feedStatus}><strong>{autoConnected}</strong><div><b>Connected sources</b><p>{stale} stale · {isBridgeHealthy?"Sync healthy":"Sync needs attention"}</p></div></div>
+                                <div className={styles.feedStatus}><strong>{autoConnected}</strong><div><b>Connected sources</b><p>{issues.length} system issues · {isBridgeHealthy?"Sync healthy":"Sync needs attention"}</p></div></div>
                                 {data?.sources.map(source=><article key={source.id} className={styles.entry}><div className={styles.entryTop}><h3>{source.name}</h3><span data-state={stateColor(source)} className={styles.badge}>{data.reportStoreAvailable?stateLabel(source):"Unavailable"}</span></div><p>{source.report?.summary||"Waiting for an authenticated report."}</p>{source.report&&<small>{formatDate(source.report.observedAt)}</small>}</article>)}
                                 {!data&&<p className={styles.empty}>Automation reports are unavailable.</p>}
                             </>:<>
                                 {!overviewAvailable&&<p className={styles.empty}>Overview storage is unavailable. Entries cannot be verified or changed.</p>}
-                                {selection==="decisions"&&attention.length>0&&<div className={styles.autoDecisions}>
-                                    <h3 className={styles.sectionLabel}>FROM AUTOMATIONS</h3>
-                                    {attention.map(source=><article key={source.id} className={styles.entry}><div className={styles.entryTop}><h3>{source.name}</h3><span className={styles.badge} data-state={stateColor(source)}>{stateLabel(source)}</span></div><p>{source.report!.action||source.report!.summary}</p><small>{formatDate(source.report!.observedAt)} · Automated report</small></article>)}
-                                </div>}
+                                {selection==="decisions"&&<>
+                                    {issues.length>0&&<button className={styles.systemIssue} onClick={()=>choose("automations")}>⚙ {issues.length} automation health {issues.length===1?"issue":"issues"} — inspect separately ↗</button>}
+                                    {data?.reportStoreAvailable&&<div className={styles.autoDecisions}>
+                                        <h3 className={styles.sectionLabel}>FROM AUTOMATIONS · {attention.length} TO REVIEW</h3>
+                                        {attention.length===0&&<p className={styles.empty}>No new owner decisions reported.</p>}
+                                        {attention.map(source=><article key={source.id} className={styles.entry}><div className={styles.entryTop}><h3>{source.name}</h3><span data-state="action" className={styles.badge}>Your decision</span></div><p>{source.report!.action||source.report!.summary}</p><details className={styles.reportContext}><summary>Report context</summary><p>{source.report!.summary}</p></details><div className={styles.entryBottom}><small>{formatDate(source.report!.observedAt)}</small><button className={styles.done} onClick={()=>void review(source)} disabled={reviewing!==null}>{reviewing===source.id?"Saving…":"✓ Reviewed"}</button></div></article>)}
+                                        {reviewError&&<p role="alert" className={styles.formError}>{reviewError}</p>}
+                                        {reviewed.length>0&&<><button className={styles.textButton} onClick={()=>setShowReviewed(v=>!v)}>{showReviewed?"Hide":"Show"} {reviewed.length} reviewed</button>{showReviewed&&reviewed.map(source=><article key={source.id} className={styles.entry}><div className={styles.entryTop}><h3>{source.name}</h3><span className={styles.badge}>Reviewed</span></div><p>{source.report!.action||source.report!.summary}</p><small>Reopens if the report changes.</small></article>)}</>}
+                                    </div>}
+                                </>}
                                 {selection==="decisions"&&data&&connected===0&&<p className={styles.inlineNotice}>No monitor reports are connected yet. Automation decisions cannot be verified.</p>}
                                 {overviewAvailable&&<><div className={styles.entryFilters}><span>{visibleEntries.length} {includeInactive?"entries":"open"}</span><button onClick={()=>setIncludeInactive(value=>!value)} aria-pressed={includeInactive}>{includeInactive?"Open only":"Show all"}</button></div>
                                 {visibleEntries.length===0&&<p className={styles.empty}>No {includeInactive?"entries":"open entries"} yet.</p>}
                                 {visibleEntries.map(entry=>{
                                     const linked=entries.find(item=>item.id===entry.linkedTo);
-                                    return <article className={styles.entry} key={entry.id}><div className={styles.entryTop}><h3>{entry.title}</h3><button className={styles.textButton} onClick={()=>edit(entry)} aria-label={"Edit "+entry.title}>Edit ↗</button></div>
+                                    const suggestion=links.find(link=>link.from===entry.id&&link.suggested);
+                                    const suggested=entries.find(item=>item.id===suggestion?.to);
+                                    const plan=entry.kind==="goals"?goalPlan(entry,entries,data?.sources??[],!!data?.reportStoreAvailable,overviewAvailable):null;
+                                    return <article className={styles.entry+(plan?" "+styles.goalCard:"")} key={entry.id} id={"entry-"+entry.id} data-focused={focusedEntry===entry.id}><div className={styles.entryTop}><h3>{entry.title}</h3><button className={styles.textButton} onClick={()=>edit(entry)} aria-label={"Edit "+entry.title}>Edit ↗</button></div>
                                         {entry.detail&&<p>{entry.detail}</p>}
-                                        {linked&&<button className={styles.linked} onClick={()=>choose(linked.kind)}>{categories[linked.kind].icon} {linked.title} ↗</button>}
-                                        <div className={styles.entryBottom}><small>{entry.state==="active"?"Open":entry.state==="parked"?"Parked":"Done"}</small>{entry.state==="active"&&<button className={styles.done} disabled={saving} onClick={()=>void persist({kind:entry.kind,title:entry.title,detail:entry.detail,state:"done",linkedTo:entry.linkedTo},entry.id)}>✓ Done</button>}</div>
+                                        {linked&&<button className={styles.linked} onClick={()=>focus(linked)}>{categories[linked.kind].icon} {linked.title} ↗</button>}
+                                        {!linked&&suggested&&<div className={styles.entryBottom}><small>Suggested: {suggested.title}</small><button className={styles.linked} disabled={saving} onClick={()=>void persist({kind:entry.kind,title:entry.title,detail:entry.detail,state:entry.state,linkedTo:suggested.id},entry.id)}>Save link ↗</button></div>}
+                                        {plan&&<>
+                                            <div className={styles.progressHeader}><span>Live milestones</span><strong>{plan.completed}/{plan.total} verified</strong></div>
+                                            <div className={styles.progressTrack} role="progressbar" aria-label="Verified milestones" aria-valuenow={plan.completed} aria-valuemax={plan.total}><span style={{width:100*plan.completed/Math.max(1,plan.total)+"%"}}/></div>
+                                            <ul className={styles.milestones}>{plan.milestones.map((item,index)=><li data-state={item.state} key={index}><span className={styles.milestoneIcon}>{item.state==="achieved"?"✓":item.state==="unavailable"?"?":"○"}</span><div className={styles.milestoneCopy}><strong>{item.label}</strong><small>{item.state==="unavailable"?"Data unavailable.":item.evidence}</small></div></li>)}</ul>
+                                            {plan.next&&<div className={styles.nextStep}><b>NEXT ACTION</b><span>{plan.next.label}</span>{plan.next.target&&<button onClick={()=>runMilestone(plan.next!,entry)}>{plan.next.target==="automations"?"Inspect monitors":plan.next.target==="decisions"?"See decisions":plan.next.target==="map"?"Open idea map":plan.next.target==="link"?"Review suggested link":plan.next.entryId?"Open project":"Create linked project"} ↗</button>}</div>}
+                                            {!plan.next&&plan.completed===plan.total&&<p>✓ All current milestones verified. Progress stays live rather than marking this goal permanently done.</p>}
+                                        </>}
+                                        {!plan&&<div className={styles.entryBottom}><small>{entry.state==="active"?"Open":entry.state==="parked"?"Parked":"Done"}</small>{entry.state==="active"&&<button className={styles.done} disabled={saving} onClick={()=>void persist({kind:entry.kind,title:entry.title,detail:entry.detail,state:"done",linkedTo:entry.linkedTo},entry.id)}>✓ Done</button>}</div>}
                                     </article>;
                                 })}
                                 {saveError&&<p role="alert" className={styles.formError}>{saveError}</p>}
                                 </>}
+                                {selection==="projects"&&data?.reportStoreAvailable&&<div className={styles.projectLinks}><h3 className={styles.sectionLabel}>AUTOMATIC WORKSTREAMS</h3>{data.sources.map(source=><article className={styles.entry+" "+styles.autoProject} key={source.id}><div className={styles.entryTop}><h3>{source.name}</h3><span className={styles.badge} data-state={stateColor(source)}>{stateLabel(source)}</span></div><p>{source.report?.summary||"Waiting for first report."}</p>{source.report?.status==="action"&&<button onClick={()=>choose("decisions")}>Review decision ↗</button>}{(source.freshness!=="fresh"||source.report?.status==="blocked")&&<button onClick={()=>choose("automations")}>Inspect monitor ↗</button>}</article>)}</div>}
                                 {selection==="projects"&&<div className={styles.projectLinks}><h3 className={styles.sectionLabel}>EXISTING SERVICES</h3><a href="https://zehai.dk/games" target="_blank" rel="noreferrer">Game rankings ↗</a><a href="https://zehai.dk/gaming" target="_blank" rel="noreferrer">Game library ↗</a><button onClick={()=>void loadGames()} disabled={loadingGames}>{loadingGames?"Loading…":"Load game counts"}</button>{games&&<p>{games.playing} playing · {games.completed} completed · {games.quit} quit</p>}{gamesError&&<p role="alert">{gamesError}</p>}</div>}
                             </>}
                         </div>
                     </section>
                 </div>
-                <footer className={styles.footer}><span>Atlas is your private space. Your entries stay in Azure.</span><span>Automations update when connected · overview entries can be maintained by the owner or authorized assistant.</span></footer>
+                <footer className={styles.footer}><span>Atlas is your private space. Your entries stay in Azure.</span><span>Monitor reports and milestone progress update automatically · saved entries remain under your control.</span></footer>
             </>}
         </div>
     </main>;

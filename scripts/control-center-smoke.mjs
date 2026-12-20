@@ -65,7 +65,24 @@ try {
     assert.equal((await publish(report)).status,400);
     assert.equal((await publish(publicReport)).status,200);
     assert.deepEqual(await (await publish(publicReport)).json(),{updated:false});
-    for(const path of ["/control","/api/control","/api/control/overview","/api/statuses","/statuses","/api/games","/api/control/ingest"]){
+    // An owner can acknowledge a live decision; the publisher cannot.
+    const actionReport={...publicReport,status:"action",summary:"Choose a next step.",action:"Review this recommendation.",observedAt:new Date(Math.max(Date.now(),Date.parse(publicReport.observedAt)+1)).toISOString()};
+    assert.equal((await publish(actionReport)).status,200);
+    const review=(body,identity=claim)=>fetch(base+"/api/control/review",{method:"POST",headers:{"x-ms-client-principal":identity,"content-type":"application/json"},body:JSON.stringify(body)});
+    const receipt={sourceId:actionReport.sourceId,observedAt:actionReport.observedAt};
+    assert.equal((await review(receipt,publisher)).status,403);
+    assert.equal((await review({...receipt,observedAt:publicReport.observedAt})).status,409);
+    assert.deepEqual(await (await review(receipt)).json(),{reviewed:true});
+    const getAction=async()=>((await (await get()).json()).sources.find(s=>s.id===actionReport.sourceId));
+    assert.equal((await getAction()).reviewed,true);
+    const repeated={...actionReport,observedAt:new Date(Math.max(Date.now(),Date.parse(actionReport.observedAt)+1)).toISOString()};
+    assert.equal((await publish(repeated)).status,200);
+    assert.equal((await getAction()).reviewed,true);
+    const changed={...repeated,observedAt:new Date(Math.max(Date.now(),Date.parse(repeated.observedAt)+1)).toISOString(),action:"A different decision."};
+    assert.equal((await publish(changed)).status,200);
+    assert.equal((await getAction()).reviewed,false);
+
+    for(const path of ["/control","/api/control","/api/control/overview","/api/control/review","/api/statuses","/statuses","/api/games","/api/control/ingest"]){
         assert.equal((await fetch(base+path,{headers:{"x-ms-client-principal":publisher}})).status,403,path);
     }
     assert.equal((await fetch(base+"/api/statuses",{method:"DELETE",headers:{"x-ms-client-principal":publisher}})).status,403);

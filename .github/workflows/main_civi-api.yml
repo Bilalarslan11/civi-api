@@ -31,7 +31,7 @@ jobs:
 
       - name: Validate ranking inputs and scores
         run: |
-          node --test scripts/rankings.test.mjs scripts/control-center.test.mjs
+          node --test scripts/rankings.test.mjs scripts/control-center.test.mjs scripts/atlas-progress.test.mjs
           node scripts/rankings.mjs --check
 
       - name: Build
@@ -109,6 +109,10 @@ jobs:
             --clean true \
             --restart true \
             --timeout 600000
+
+      # The upload may complete before the Linux instance remounts the new package.
+      - name: Restart App Service after package deployment
+        run: az webapp restart --name civi-api --resource-group zehaidk
 
       - name: Verify App Service is running
         run: |
