@@ -34,12 +34,15 @@ try {
     assert.equal(first.bridge.state,"unavailable");
     assert.equal(first.reportStoreAvailable,true);
     assert(first.sources.every(s=>s.report===null&&s.freshness==="not-connected"));
+    assert.equal(first.sources.length,5,"deferred local workflow must not count as a missing monitor");
+    assert(!first.sources.some(s=>s.id==="agent-workflow"));
     assert.equal((await post({})).status,400);
     const report={sourceId:"agent-workflow",status:"ok",observedAt:new Date().toISOString(),summary:"Test only."};
     assert.deepEqual(await (await post(report)).json(),{updated:true});
     assert.deepEqual(await (await post({...report,summary:"Duplicate."})).json(),{updated:false});
     assert.deepEqual(await (await post({...report,observedAt:new Date(Date.now()-100000).toISOString()})).json(),{updated:false});
     const latest=await (await get()).json();
+    assert.equal(latest.sources.length,6,"a real owner-published workflow report activates its source");
     assert.equal(latest.sources.find(s=>s.id==="agent-workflow").report.summary,"Test only.");
     assert.equal((await fetch(base+"/api/control?games=1",{headers})).status,503);
     const overview=()=>fetch(base+"/api/control/overview",{headers});

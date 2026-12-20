@@ -45,11 +45,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     let reportStoreAvailable = true;
     try { results = await listControlReports(); } catch { reportStoreAvailable = false; }
 
+    // The local workflow is deferred until the owner actually publishes a report.
+    const activeSources = sources.filter(source => source.id !== "agent-workflow" || results.some(report => report.sourceId === source.id));
     return res.status(200).json({
         checkedAt: new Date().toISOString(),
         reportStoreAvailable,
         bridge,
-        sources: sources.map(source => {
+        sources: activeSources.map(source => {
             const result = results.find(report => report.sourceId === source.id);
             return { ...source, report: result || null, freshness: freshness(result, source.staleHours) };
         }),
