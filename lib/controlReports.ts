@@ -2,7 +2,7 @@ import { mkdir, readFile, rename, writeFile, unlink } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { publisherConfigured } from "./reportPublisher";
-import { parseReport, sources, type ControlReport, type SourceId } from "./controlCenter";
+import { parseReport, sources, serviceHealthSource, type ControlReport, type SourceId } from "./controlCenter";
 
 const directory = () => process.env.CONTROL_STORE_DIR || "/home/data/control-center";
 const file = (id: SourceId) => join(directory(), id + ".json");
@@ -22,6 +22,10 @@ async function readReport(id: SourceId): Promise<ControlReport | null> {
 export async function listControlReports(): Promise<ControlReport[]> {
     const rows = await Promise.all(sources.map(source => readReport(source.id)));
     return rows.filter((row): row is ControlReport => row !== null);
+}
+
+export function readServiceHealthReport(): Promise<ControlReport | null> {
+    return readReport(serviceHealthSource);
 }
 
 // The existing App Service runs one instance. Serialize writes in its Node process,

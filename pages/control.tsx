@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState, type CSSProperties, type For
 import AtlasCanvas, { orbitNodes } from "../components/AtlasCanvas";
 import AtlasConnections from "../components/AtlasConnections";
 import { relationshipLinks, reportText, previewText, stateLabel, stateColor, sourcePriority, type MonitorSource } from "../lib/atlasProgress";
+import { serviceTargets, serviceHealthStaleHours, type ControlReport } from "../lib/controlCenter";
 import type { AtlasDraft, AtlasEntry, AtlasKind } from "../lib/atlas";
 import styles from "../styles/control.module.css";
 
@@ -14,6 +15,7 @@ interface Dashboard {
     sources: Source[];
     bridge: { state: "not-configured" | "connected" | "partial" | "unavailable"; checkedAt: string | null; received: number };
     rankingSnapshot: string;
+    serviceHealth?: {report:ControlReport|null; freshness:"fresh"|"stale"|"not-connected"};
 }
 const categories: Record<Category, { label: string; icon: string; color: string }> = {
     thoughts: {label:"Thoughts",icon:"🧠",color:"#f5a1f2"},
@@ -89,6 +91,11 @@ export default function ControlCenter() {
     }),[entries,data]);
     const visibleEntries = useMemo(()=>entries.filter(entry=>entry.kind===selection&&(includeInactive||active(entry)))
         .sort((a,b)=>Date.parse(b.updatedAt)-Date.parse(a.updatedAt)),[entries,selection,includeInactive]);
+    const healthReport = data?.serviceHealth?.report;
+    const healthFresh = !!healthReport && data?.serviceHealth?.freshness==="fresh" &&
+        Date.now() - Date.parse(healthReport.observedAt) <= serviceHealthStaleHours*3600000;
+    const healthChecks = healthReport?.checks ?? [];
+    const healthyServices = healthFresh ? healthChecks.filter(c=>c.state==="ok").length : null;
     const selected = categories[selection];
     const isBridgeHealthy = data?.bridge.state === "connected";
     const autoConnected = data?.reportStoreAvailable ? connected+"/"+data.sources.length : "—";
@@ -145,7 +152,7 @@ export default function ControlCenter() {
                     <><p>{session==="denied"?"This Microsoft identity is not the configured owner.":"Sign in to enter your private command center."}</p><a className={styles.primary} href="/.auth/login/aad?post_login_redirect_uri=/control">Sign in with Microsoft</a></>}
             </section> : <>
                 <div className={styles.intro}>
-                    <div><h1>Your universe<span>.</span></h1></div>
+                    <div><h1>Overview<span>.</span></h1></div>
                     <div className={styles.summary}>
                         <div><span>Connected</span><strong>{autoConnected}</strong></div>
                         <div className={styles.attentionMetric}><span>Alerts</span><strong>{data?.reportStoreAvailable?alerts:"—"}</strong></div>
@@ -154,6 +161,26 @@ export default function ControlCenter() {
                 </div>
                 {error&&<p role="alert" className={styles.notice}>{error}</p>}
                 {data&&!isBridgeHealthy&&<div className={styles.syncNotice}><span className={styles.statusDot}/><span>Report sync incomplete</span><button onClick={()=>choose("automations")}>Automations ↗</button></div>}
+                <section className={styles.servicePanel} aria-label="Website and setup health">
+                    <div className={styles.serviceHeader}>
+                        <div><h2>🌐 Websites &amp; setups</h2><p>{healthReport ? `Checked ${formatDate(healthReport.observedAt)}` : "Waiting for first health check"}{healthReport&&!healthFresh?" · Outdated":""}</p></div>
+                        <span className={styles.healthCount} data-state={healthyServices===serviceTargets.length?"ok":healthyServices===null?"unknown":"failed"}>{healthyServices===null?"—":healthyServices+"/"+serviceTargets.length+" passed"}</span>
+                    </div>
+                    <div className={styles.serviceGrid}>
+                        {serviceTargets.map(target=>{
+                            const check=healthChecks.find(row=>row.id===target.id);
+                            const state=healthFresh?check?.state??"unknown":"unknown";
+                            const okLabel=target.id==="azure-api"?"Connected":target.id.endsWith("-deploy")?"Deployed":"Reachable";
+                            const label=!check?"Not checked":!healthFresh?"Outdated":({ok:okLabel,failed:"Issue",unknown:"Unknown",running:"Running"}[state]);
+                            return <article className={styles.serviceItem} data-state={state} key={target.id}>
+                                <div className={styles.serviceItemTop}><span aria-hidden="true">{target.icon}</span>{target.href?<a href={target.href} target="_blank" rel="noreferrer">{target.label} ↗</a>:<strong>{target.label}</strong>}</div>
+                                <div className={styles.serviceState}><i/>{label}</div>
+                                {check&&<p>{check.detail}{check.durationMs!==null?` · ${check.durationMs} ms`:""}</p>}
+                            </article>;
+                        })}
+                    </div>
+                    <div className={styles.serviceFooter}><span>🗄️ SQL database · {loadingGames?"Checking…":gamesError?"Check failed":games?"Last query succeeded":"On demand"}</span><button onClick={()=>void loadGames()} disabled={loadingGames}>Check SQL (may wake database)</button>{gamesError&&<span role="alert">{gamesError}</span>}</div>
+                </section>
                 <div className={styles.workspace}>
                     <section className={styles.mapCard} aria-label="Interactive mind map">
                         <div className={styles.mapHeader}><div><span className={styles.liveTag}><i/>YOUR MAP</span></div><div className={styles.mapControls}><button className={styles.mapToggle} aria-pressed={mapView==="connections"} onClick={()=>setMapView(view=>view==="universe"?"connections":"universe")} disabled={!overviewAvailable}>{mapView==="universe"?"🧠 Ideas & links":"✦ Universe"}</button><button className={styles.capture} onClick={()=>create("thoughts")} disabled={!overviewAvailable}>＋ Capture thought</button></div></div>
@@ -170,7 +197,7 @@ export default function ControlCenter() {
                                 </button>;
                             })}
                         </div>}
-                        <div className={styles.mapFooter}><span><i/>Live overview · {data?formatDate(data.checkedAt):"Awaiting update"}</span><span>Azure · private</span></div>
+                        <div className={styles.mapFooter}><span><i/>Updated · {data?formatDate(data.checkedAt):"Awaiting update"}</span><span>Azure · private</span></div>
                     </section>
                     <section className={styles.detailCard} style={styleColor(selected.color)} aria-label={selected.label}>
                         <div className={styles.detailHeader}>

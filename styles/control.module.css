@@ -170,3 +170,36 @@
 @media(max-width:760px){.connections{margin:14px 10px}.graphGrid{min-width:550px}.graphScroll{max-height:410px}.mapControls{gap:5px}.mapToggle{font-size:11px;padding:7px 8px}}
 .reportContext{font-size:11px;color:#aab8d5;margin:7px 0}
 .reportContext summary{cursor:pointer}
+
+.servicePanel{border:1px solid #ffffff16;border-radius:20px;background:#0b0e1abe;margin-bottom:16px;padding:20px 22px;min-width:0;}
+.serviceHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.serviceHeader h2{margin:0;font-size:21px;letter-spacing:-.04em;font-weight:650;}
+.serviceHeader p{margin:4px 0 0;color:#9da6bd;font-size:11px;}
+.healthCount{font-size:12px;font-weight:650;padding:7px 10px;border-radius:9px;white-space:nowrap;background:#8b9ec91a;color:#c0c8e0;}
+.healthCount[data-state="ok"]{background:#70dcb81c;color:#9df2c9;}
+.healthCount[data-state="failed"]{background:#eeb16a17;color:#ffd2a0;}
+.serviceGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;}
+.serviceItem{min-width:0;padding:13px 10px 12px;border:1px solid #ffffff14;border-radius:11px;background:linear-gradient(140deg,#ffffff06,#ffffff02);}
+.serviceItemTop{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.35;min-height:33px;}
+.serviceItemTop a,.serviceItemTop strong{color:#e7e9f4;text-decoration:none;font-weight:630;overflow-wrap:anywhere;}
+.serviceItemTop a:hover{text-decoration:underline;}
+.serviceState{display:flex;align-items:center;gap:6px;color:#b1bbd3;font-size:12px;font-weight:650;margin-top:8px;}
+.serviceState i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none;}
+.serviceItem[data-state="ok"] .serviceState{color:#98e9c2;}
+.serviceItem[data-state="failed"] .serviceState{color:#ff9eae;}
+.serviceItem[data-state="running"] .serviceState{color:#8fceff;}
+.serviceItem p{font-size:11px;line-height:1.4;color:#a6aec2;margin:7px 0 0;overflow-wrap:anywhere;}
+.serviceFooter{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:11px;color:#abb4ca;margin-top:13px;}
+.serviceFooter button{border:1px solid #c1cced2b;background:#ffffff09;color:#d4defa;border-radius:8px;padding:5px 8px;font-size:11px;}
+@media(max-width:1150px){.serviceGrid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:600px){.servicePanel{padding:15px 12px;}.serviceGrid{grid-template-columns:repeat(2,minmax(0,1fr));}.serviceHeader h2{font-size:17px;}.serviceItemTop{min-height:28px;}}
+
+/* Keep the existing visual map, but prioritize factual status in a lean overview. */
+.intro{margin:28px 0 20px;align-items:center;}
+.intro h1{font-size:clamp(35px,4.2vw,56px);letter-spacing:-.06em;line-height:1.04;}
+.servicePanel{background:linear-gradient(120deg,#121a2ae8,#101723e8);box-shadow:0 12px 35px #03060e44;}
+.serviceItem[data-state="ok"]{border-color:#7eeec827;background:linear-gradient(150deg,#6de1c00c,#ffffff02);}
+.serviceItem[data-state="failed"]{border-color:#ff829930;background:linear-gradient(150deg,#ff829910,#ffffff02);}
+.serviceItem[data-state="running"]{border-color:#8fceff30;}
+.serviceItemTop{align-items:flex-start;}
+@media(max-width:600px){.intro{margin:20px 0 14px;}}

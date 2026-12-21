@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { freshness, isControlOwner, parseReport, sources } from "../../../lib/controlCenter";
-import { listControlReports, refreshBridge, saveControlReport } from "../../../lib/controlReports";
+import { freshness, isControlOwner, parseReport, sources, serviceHealthStaleHours } from "../../../lib/controlCenter";
+import { listControlReports, refreshBridge, saveControlReport, readServiceHealthReport } from "../../../lib/controlReports";
 import { isReportReviewed } from "../../../lib/atlasDecisions";
 import { getGameStatuses } from "../../../lib/gameStatuses";
 import snapshot from "../../../rankings/current.json";
@@ -53,7 +53,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         const report = results.find(item => item.sourceId === source.id);
         return { ...source, report: report || null, freshness: freshness(report, source.staleHours), reviewed: report ? await isReportReviewed(report) : false };
     }));
+    const serviceReport = await readServiceHealthReport().catch(() => null);
     return res.status(200).json({
+        serviceHealth: {report:serviceReport, freshness:freshness(serviceReport ?? undefined, serviceHealthStaleHours)},
         checkedAt: new Date().toISOString(),
         reportStoreAvailable,
         bridge,

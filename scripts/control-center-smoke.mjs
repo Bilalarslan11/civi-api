@@ -64,6 +64,16 @@ try {
     assert.equal((await publish(publicReport,claim)).status,403);
     assert.equal((await publish(report)).status,400);
     assert.equal((await publish(publicReport)).status,200);
+    // Health results use the same report-only connection, but are never counted as automations.
+    const checks=["homepage","rankings-page","library-page","azure-api","website-deploy","api-deploy"].map(id=>({id,state:"ok",detail:"Verified fixture",httpStatus:200,durationMs:20}));
+    const health={sourceId:"service-health",status:"ok",summary:"6/6 checks healthy",observedAt:new Date().toISOString(),action:null,checks};
+    assert.equal((await publish({...health,checks:checks.slice(1)})).status,400);
+    assert.equal((await publish(health)).status,200);
+    const healthDashboard=await (await get()).json();
+    assert.equal(healthDashboard.serviceHealth.freshness,"fresh");
+    assert.equal(healthDashboard.serviceHealth.report.checks.length,6);
+    assert(!healthDashboard.sources.some(s=>s.id==="service-health"));
+
     assert.deepEqual(await (await publish(publicReport)).json(),{updated:false});
     // An owner can acknowledge a live decision; the publisher cannot.
     const actionReport={...publicReport,status:"action",summary:"Choose a next step.",action:"Review this recommendation.",observedAt:new Date(Math.max(Date.now(),Date.parse(publicReport.observedAt)+1)).toISOString()};

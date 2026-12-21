@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isControlOwner, parseReport, freshness } from "../lib/controlCenter.ts";
+import { isControlOwner, parseReport, freshness, serviceTargets } from "../lib/controlCenter.ts";
 
 const tid = "11111111-1111-1111-1111-111111111111", oid = "22222222-2222-2222-2222-222222222222";
 const owner = tid + "/" + oid;
@@ -38,4 +38,16 @@ test("missing and stale results never appear fresh", () => {
     assert.equal(freshness(undefined, 2, now), "not-connected");
     assert.equal(freshness(report, 2, now), "fresh");
     assert.equal(freshness(report, 0.5, now), "stale");
+});
+
+test("service health validates one result per known resource and is separate from automation reports",()=>{
+    const checks=serviceTargets.map(target=>({id:target.id,state:"ok",detail:"Verified",httpStatus:200,durationMs:120}));
+    const health={...valid,sourceId:"service-health",checks,action:null};
+    assert.equal(parseReport(health,now)?.checks.length,serviceTargets.length);
+    assert.equal(parseReport({...health,checks:checks.slice(1)},now),null);
+    assert.equal(parseReport({...health,checks:[checks[0],...checks.slice(0,-1)]},now),null);
+    assert.equal(parseReport({...valid,checks},now),null);
+    assert.equal(parseReport({...health,checks:checks.map((c,i)=>i===0?{...c,state:"failed"}:c)},now),null);
+    assert.equal(parseReport({...health,status:"blocked",checks:checks.map((c,i)=>i===0?{...c,state:"failed"}:c)},now)?.status,"blocked");
+    assert.equal(parseReport({...health,checks:checks.map((c,i)=>i===0?{...c,httpStatus:999}:c)},now),null);
 });
