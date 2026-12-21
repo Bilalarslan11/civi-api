@@ -35,7 +35,7 @@ def steam():
         match = re.search(r'class=rank>.*?\s*(\d+)\s*</div>.*?class=title>.*?href=(https://club.steam250.com/app/\d+)[^>]*>([^<]+)</a>', block, re.S)
         if not match or int(match[1]) != len(rows) + 1:
             raise ValueError("Unexpected Steam250 order or markup")
-        rows.append((match[2], unescape(match[3])))
+        rows.append((match[2], unescape(match[3]), None))
     return STEAM, rows
 
 
@@ -43,10 +43,14 @@ def opencritic():
     rows = []
     for page in range(1, 7):
         html = fetch(OPEN if page == 1 else f"{OPEN}?page={page}")
-        links = re.findall(r'href="(/game/\d+/[^"]+)"[^>]*>([^<]+)</a>', html)
+        links = re.findall(
+            r'class="game-name[^"]*"[^>]*>\s*<a[^>]+href="(/game/\d+/[^"]+)"[^>]*>([^<]+)</a>'
+            r'.*?class="first-release-date[^"]*"[^>]*>\s*<span[^>]*>[^<]*?(\d{4})</span>',
+            html, re.S)
+        
         if len(links) != 20:
             raise ValueError(f"OpenCritic page {page} requires review")
-        rows.extend(("https://opencritic.com" + path, unescape(label)) for path, label in links)
+        rows.extend(("https://opencritic.com" + path, unescape(label), int(year)) for path, label, year in links)
     return OPEN, rows
 
 
@@ -66,7 +70,7 @@ def collect(directory):
             continue
         try:
             url, rows = steam() if source == "steam250" else opencritic()
-            if len(rows) < 100 or len(set(link for link, _ in rows)) != len(rows):
+            if len(rows) < 100 or len(set(link for link, _, _ in rows)) != len(rows):
                 raise ValueError("Incomplete or repeated page")
         except (ValueError, URLError, TimeoutError) as error:
             print(source, error)
@@ -75,8 +79,8 @@ def collect(directory):
         prior = previous.get("charts", {}).get(source, {}).get("entries", [])
         known = {(row["link"], row["label"]): row["id"] for row in prior if row.get("link")}
         entries = [
-            {"position": index, "label": label, "link": link, "id": known.get((link, label))}
-            for index, (link, label) in enumerate(rows, 1)
+            {"position": index, "label": label, "link": link, "id": known.get((link, label)), **({"sourceYear": year} if year else {})}
+            for index, (link, label, year) in enumerate(rows, 1)
         ]
         charts[source] = {"date": datetime.now(timezone.utc).date().isoformat(), "url": url, "entries": entries}
         path.write_text(json.dumps(charts[source], indent=2, ensure_ascii=False))

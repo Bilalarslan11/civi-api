@@ -16,7 +16,7 @@ Example of the first row of a source file:
 ]}
 ```
 
-Review all IDs through the 100th distinct game. Add each canonical game to
+The existing Azure App Service has the IGDB integration needed to resolve new chart rows without sharing its credentials. In an authorized environment, run `node scripts/resolve-charts.mjs candidate.json resolved.json`. It reuses reviewed IDs when titles and source links are unchanged, and leaves uncertain matches unresolved for review. Review all IDs through the 100th distinct game. Add each canonical game to
 catalog.json, e.g. `{"52189":{"title":"Grand Theft Auto VI","year":2026}}`.
 Use the same original IGDB ID for ports, editions and remasters and different
 IDs for true remakes. Check ambiguous releases against their source links,
@@ -26,7 +26,7 @@ run `node scripts/rankings.mjs /tmp/charts-DATE/candidate.json`.
 Review the diff, run `node scripts/rankings.mjs --check` and `npm run build`.
 Commit rankings/current.json with the dated inputs and results. Git history
 preserves prior snapshots. A null file selects the historical list until the
-first complete refresh.
+first verified refresh.
 
 The first 100 unique IDs per verified chart earn 100 down to 1. Other IDs earn zero only for verified charts.
 If a source is inaccessible or cannot be verified through its 100th distinct eligible game, remove that source from
