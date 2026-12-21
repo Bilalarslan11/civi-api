@@ -203,3 +203,58 @@
 .serviceItem[data-state="running"]{border-color:#8fceff30;}
 .serviceItemTop{align-items:flex-start;}
 @media(max-width:600px){.intro{margin:20px 0 14px;}}
+
+/* Three independent accordions, with the world as the primary section. */
+.panelStack{display:flex;flex-direction:column;gap:12px;padding:22px 0 30px}
+.frame{max-width:1280px;}
+.panelStack .mapCard,.panelStack .servicePanel,.panelStack .detailCard{margin:0;padding:0;min-height:0;max-height:none;border-radius:16px;box-shadow:0 10px 24px #02051030;overflow:hidden;}
+.panelStack .servicePanel,.panelStack .detailCard{background:linear-gradient(130deg,#141925e8,#101723e8);}
+.panelStack .detailCard:before{display:none;}
+.panelHeading{margin:0;position:relative;z-index:2;min-width:0;}
+.panelToggle{width:100%;display:flex;align-items:center;gap:12px;padding:15px 19px;text-align:left;background:transparent;border:0;color:#e9ecf6;min-height:62px;}
+.panelToggle:hover{background:#ffffff06;}
+.panelToggle[aria-expanded="true"]{border-bottom:1px solid #ffffff0f;}
+.panelTitle{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:650;letter-spacing:-.025em;min-width:0;}
+.panelIcon{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:10px;font-size:18px;background:#a5b2ff10;border:1px solid #ffffff13;}
+.panelMeta{margin-left:auto;display:flex;gap:6px;align-items:center;justify-content:flex-end;min-width:0;flex-wrap:wrap;font-size:11px;}
+.panelChip,.panelAlert{padding:5px 8px;border-radius:7px;white-space:nowrap;background:#8b9ec915;color:#bcc6dc;font-size:11px;font-weight:600;}
+.panelAlert{background:#ffbb6c14;color:#ffca89;}
+.panelToggle .chevron{display:block;width:9px;height:9px;margin:0 2px 3px 4px;flex:none;border-bottom:1.75px solid #aeb8d2;border-right:1.75px solid #aeb8d2;transform:rotate(45deg);transition:transform .18s ease;}
+.panelToggle[aria-expanded="true"] .chevron{transform:rotate(225deg);margin-top:5px;}
+.panelStack [hidden]{display:none!important;}
+.worldBody{display:flex;flex-direction:column;position:relative;}
+.worldActions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:12px 17px 0;z-index:1;}
+.worldBody .mapStage{width:100%;max-width:1050px;margin:auto;min-height:382px;}
+.worldBody .connections{min-height:270px;margin:12px 18px 14px;}
+.panelStack .mapToggle,.panelStack .capture{padding:7px 10px;font-size:11px;}
+.monitoringBody{padding:14px 18px 15px;}
+.panelStack .serviceGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.panelStack .serviceItem{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:49px;padding:10px 12px;border-radius:11px;}
+.panelStack .serviceItemTop{align-items:center;min-height:0;font-size:12px;gap:7px;}
+.panelStack .serviceState{flex:none;white-space:nowrap;margin:0;font-size:11px;font-weight:600;gap:5px;}
+.panelStack .serviceState i{width:6px;height:6px;}
+.panelStack .serviceFooter{margin:11px 0 0;gap:8px;font-size:11px;}
+.serviceFooter time{margin-left:auto;color:#91a0b7;}
+.panelStack .healthCount{font-size:11px;padding:5px 8px;border-radius:7px;}
+.panelStack .detailBody{padding:14px 18px 16px;overflow:visible;}
+.automationGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.automationGrid .entry{margin:0;min-width:0;}
+.automationGrid .entry p{margin:7px 0;font-size:12px;line-height:1.45;}
+.automationGrid .reportContext{margin:4px 0 0;}
+.detailActions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px;}
+.shortNotice{font-size:11px;color:#ffca89;margin:0 0 10px;}
+.panelStack .notice{margin:0;}
+@media(max-width:900px){.panelStack .serviceGrid{grid-template-columns:repeat(2,minmax(0,1fr));}.worldBody .mapStage{min-height:370px;}}
+@media(max-width:620px){
+    .panelStack{gap:10px;padding:14px 0 22px;}
+    .panelToggle{padding:11px 12px;min-height:54px;gap:8px;}
+    .panelTitle{font-size:15px;gap:7px;}.panelIcon{width:29px;height:29px;font-size:16px;}
+    .panelMeta{gap:4px;}.panelChip,.panelAlert,.panelStack .healthCount{font-size:10px;padding:4px 6px;}
+    .worldActions{padding:10px 12px 0;}.worldBody .mapStage{min-height:355px;}
+    .panelStack .serviceGrid,.automationGrid{grid-template-columns:minmax(0,1fr);}
+    .monitoringBody,.panelStack .detailBody{padding:11px 12px 12px;}
+    .serviceFooter time{width:100%;margin-left:0;}
+}
+@media(max-width:365px){.worldBody .mapStage{min-height:320px;}.panelToggle{gap:6px;}.panelMeta{gap:3px;}}
+
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}

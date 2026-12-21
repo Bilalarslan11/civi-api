@@ -112,10 +112,37 @@ export function goalPlan(entry: AtlasEntry, entries: AtlasEntry[], sources: Moni
 
 // Atlas displays reports as results, not automatically generated tasks.
 const genericReport = (value: string | null | undefined) => !value?.trim() || /^(an alert was issued|review the original private monitor|review the original report|check the original report|action required|action needed|see the original report|an alert was sent)[.!]?$/i.test(value.trim());
+// Only display human-readable outcomes; retain raw report evidence on the server.
+export function plainStatusText(value:string):string {
+    return value.replace(/\bHTTP\s*([1-5]\d{2})\b/gi,(_,code:string)=>{
+        if(code.startsWith("2"))return "success";
+        if(code==="401"||code==="403")return "access denied";
+        if(code==="404")return "not found";
+        if(code==="429")return "rate limited";
+        if(code.startsWith("5"))return "service error";
+        if(code.startsWith("3"))return "redirect";
+        return "unexpected response";
+    });
+}
+export type AtlasSections = {world:boolean; monitoring:boolean; details:boolean};
+export const defaultAtlasSections:AtlasSections={world:true,monitoring:true,details:true};
+export function toggleAtlasSection(sections:AtlasSections, id:keyof AtlasSections):AtlasSections {
+    return {...sections,[id]:!sections[id]};
+}
+export function parseAtlasSections(raw:string|null):AtlasSections {
+    try {
+        const value:unknown=raw?JSON.parse(raw):null;
+        if(!value||typeof value!=="object"||Array.isArray(value))return {...defaultAtlasSections};
+        const record=value as Record<string,unknown>;
+        return {world:typeof record.world==="boolean"?record.world:true,
+            monitoring:typeof record.monitoring==="boolean"?record.monitoring:true,
+            details:typeof record.details==="boolean"?record.details:true};
+    } catch {return {...defaultAtlasSections};}
+}
 export const reportText = (source:MonitorSource) => {
     const report=source.report;
     if(!report)return "";
-    return [report.summary,report.action].filter((value):value is string=>!genericReport(value)).join("\n");
+    return [report.summary,report.action].filter((value):value is string=>!genericReport(value)).map(plainStatusText).join("\n");
 };
 export const previewText = (source:MonitorSource) => {
     const report=source.report;

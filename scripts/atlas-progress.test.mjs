@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { goalPlan, relationshipLinks, triage, reportText, previewText, stateLabel, sourcePriority } from "../lib/atlasProgress.ts";
+import { goalPlan, relationshipLinks, triage, reportText, previewText, stateLabel, sourcePriority, plainStatusText, parseAtlasSections, toggleAtlasSection } from "../lib/atlasProgress.ts";
 const now = "2026-12-20T17:00:00.000Z";
 const entry = (id,kind,title,detail="",linkedTo=null,state="active") => ({id,kind,title,detail,linkedTo,state,createdAt:now,updatedAt:now});
 const monitor=(id,status="ok",freshness="fresh",reviewed=false)=>({id,name:id,area:"Gaming",staleHours:30,report:{sourceId:id,status,summary:"Report",action:status==="action"?"Decide":null,observedAt:now},freshness,reviewed});
@@ -64,4 +64,24 @@ test("automation summaries retain factual coverage and real failures",()=>{
     const stale=monitor("game-companion","action","stale");
     assert.equal(stateLabel(stale),"Overdue");
     assert.equal(sourcePriority(stale),0);
+});
+
+test("each panel folds independently and its preference round-trips safely",()=>{
+    const initial=parseAtlasSections(null);
+    assert.deepEqual(initial,{world:true,monitoring:true,details:true});
+    const world=toggleAtlasSection(initial,"world");
+    assert.deepEqual(world,{world:false,monitoring:true,details:true});
+    const both=toggleAtlasSection(world,"monitoring");
+    assert.deepEqual(parseAtlasSections(JSON.stringify(both)),{world:false,monitoring:false,details:true});
+    assert.deepEqual(toggleAtlasSection(both,"details"),{world:false,monitoring:false,details:false});
+    assert.deepEqual(parseAtlasSections('{"world":"false","monitoring":false}'),{world:true,monitoring:false,details:true});
+    assert.deepEqual(parseAtlasSections("invalid"),initial);
+});
+test("technical response codes are rendered as ordinary language",()=>{
+    assert.equal(plainStatusText("API returned HTTP 200"),"API returned success");
+    assert.equal(plainStatusText("HTTP 403; HTTP 503; HTTP 429"),"access denied; service error; rate limited");
+    const source=monitor("game-rankings");
+    source.report.summary="Published Top 100 with HTTP 200.";
+    assert.equal(reportText(source),"Published Top 100 with success.");
+    assert(!previewText(source).includes("HTTP"));
 });
