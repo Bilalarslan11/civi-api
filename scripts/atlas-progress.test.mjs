@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { goalPlan, relationshipLinks, triage } from "../lib/atlasProgress.ts";
+import { goalPlan, relationshipLinks, triage, reportText, previewText, stateLabel, sourcePriority } from "../lib/atlasProgress.ts";
 const now = "2026-12-20T17:00:00.000Z";
 const entry = (id,kind,title,detail="",linkedTo=null,state="active") => ({id,kind,title,detail,linkedTo,state,createdAt:now,updatedAt:now});
 const monitor=(id,status="ok",freshness="fresh",reviewed=false)=>({id,name:id,area:"Gaming",staleHours:30,report:{sourceId:id,status,summary:"Report",action:status==="action"?"Decide":null,observedAt:now},freshness,reviewed});
@@ -38,4 +38,30 @@ test("custom goals cannot be completed without actual linked projects",()=>{
     const project=entry("p","projects","Concrete project","",goal.id);
     assert.equal(goalPlan(goal,[goal,project],monitors,true,true).completed,1);
     assert.equal(goalPlan(goal,[goal,{...project,state:"done"}],monitors,true,true).completed,2);
+});
+
+test("generic private-monitor alerts remain visible without inventing a decision",()=>{
+    const source=monitor("portfolio-watch","action");
+    source.report.summary="An alert was issued.";
+    source.report.action="Review the original private monitor.";
+    assert.equal(reportText(source),"");
+    assert.equal(previewText(source),"");
+    assert.equal(stateLabel(source),"Alert in ChatGPT");
+    assert.equal(sourcePriority(source),1);
+});
+test("automation summaries retain factual coverage and real failures",()=>{
+    const source=monitor("game-rankings");
+    source.report.summary="Published and verified Top 100: 2/8 verified sources (OpenCritic, Steam250; Dec 20 charts). Additional source details.";
+    assert.match(previewText(source),/2\/8 verified sources/);
+    assert.match(reportText(source),/Additional source details/);
+    assert.equal(stateLabel(source),"Completed");
+    const quiet=monitor("deal-watch","quiet");
+    assert.equal(previewText(quiet),"");
+    assert.equal(stateLabel(quiet),"No changes");
+    const blocked=monitor("event-watch","blocked");
+    assert.equal(stateLabel(blocked),"Blocked");
+    assert.equal(sourcePriority(blocked),0);
+    const stale=monitor("game-companion","action","stale");
+    assert.equal(stateLabel(stale),"Overdue");
+    assert.equal(sourcePriority(stale),0);
 });

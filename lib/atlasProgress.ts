@@ -109,3 +109,27 @@ export function goalPlan(entry: AtlasEntry, entries: AtlasEntry[], sources: Moni
         ...projects.map(project => milestone(project.title, project.state === "done" ? "Project completed." : "Project still active.", project.state === "done", overviewAvailable, "project", project.id)),
     ]);
 }
+
+// Atlas displays reports as results, not automatically generated tasks.
+const genericReport = (value: string | null | undefined) => !value?.trim() || /^(an alert was issued|review the original private monitor|review the original report|check the original report|action required|action needed|see the original report|an alert was sent)[.!]?$/i.test(value.trim());
+export const reportText = (source:MonitorSource) => {
+    const report=source.report;
+    if(!report)return "";
+    return [report.summary,report.action].filter((value):value is string=>!genericReport(value)).join("\n");
+};
+export const previewText = (source:MonitorSource) => {
+    const report=source.report;
+    if(!report||report.status==="quiet")return "";
+    const text=reportText(source);
+    if(!text)return "";
+    const first=text.split(/(?<=[.!?])\s+(?=[A-Z])|\n/)[0];
+    return first.length<=145?first:first.slice(0,142).replace(/\s+\S*$/,"")+"…";
+};
+export const stateLabel = (source:MonitorSource) => {
+    if(source.freshness==="not-connected" || !source.report)return "No report";
+    if(source.freshness==="stale")return "Overdue";
+    if(source.report.status==="action")return reportText(source)?"Alert":"Alert in ChatGPT";
+    return {ok:"Completed",quiet:"No changes",blocked:"Blocked"}[source.report.status];
+};
+export const stateColor = (source:MonitorSource) => source.freshness === "fresh" ? source.report?.status ?? "not-connected" : source.freshness;
+export const sourcePriority = (source:MonitorSource) => source.freshness!=="fresh"||source.report?.status==="blocked"?0:source.report?.status==="action"?1:2;

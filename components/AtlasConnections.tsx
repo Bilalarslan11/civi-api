@@ -5,7 +5,7 @@ import styles from "../styles/control.module.css";
 const lanes: {id: AtlasKind; label: string; icon: string; color: string}[] = [
     {id:"thoughts",label:"Thoughts",icon:"🧠",color:"#f5a1f2"},
     {id:"goals",label:"Goals",icon:"🎯",color:"#b5f878"},
-    {id:"projects",label:"Projects",icon:"◈",color:"#a69aff"},
+    {id:"projects",label:"Projects",icon:"🚀",color:"#a69aff"},
     {id:"decisions",label:"Decisions",icon:"⚡",color:"#ffb66c"},
 ];
 export default function AtlasConnections({entries, links, selected, onSelect}: {
@@ -49,7 +49,7 @@ export default function AtlasConnections({entries, links, selected, onSelect}: {
     }, [entries, links, selected]);
     const active = entries.filter(entry => entry.state === "active");
     return <div className={styles.connections}>
-        <div className={styles.mapLegend}><span>━ Saved link</span><span>┄ Suggested link</span><span>{active.length} active entries</span></div>
+        <div className={styles.mapLegend}><span>━ Saved link</span><span>{active.length} active entries</span></div>
         <div className={styles.graphScroll}>
             <div className={styles.graphGrid} ref={grid}>
                 <canvas aria-hidden="true" ref={canvas} className={styles.linkCanvas}/>
