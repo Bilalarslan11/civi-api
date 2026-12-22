@@ -1,8 +1,19 @@
+/* Match the browser canvas to Atlas, including iOS scroll boundaries. */
+:global(html):has(.shell),
+:global(body):has(.shell) {
+    background-color: #080b14;
+    color-scheme: dark;
+}
+:global(html):has(.shell) {
+    overscroll-behavior-y: none;
+}
+
 .shell {
     --ink: #f4f4fb;
     --muted: #9a9cb5;
     --line: #ffffff13;
     min-height: 100vh;
+    min-height: 100dvh;
     color: var(--ink);
     background:
         radial-gradient(ellipse at 9% 0%, #27204d 0%, transparent 36%),
