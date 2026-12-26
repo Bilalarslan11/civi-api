@@ -82,7 +82,7 @@ export function goalPlan(entry: AtlasEntry, entries: AtlasEntry[], sources: Moni
         const monitorSources = sources.filter(s => s.id !== "agent-workflow");
         const connected = monitorSources.filter(s => s.report).length;
         const fresh = monitorSources.filter(s => s.freshness === "fresh" && s.report?.status !== "blocked").length;
-        const expected = 5; // The five monitors Bilal has already connected; local Copilot is deferred.
+        const expected = 4; // Active recurring monitors, excluding the deferred local workflow.
         const actions = triage(monitorSources, reportsAvailable);
         return result([
             milestone("Connect the recurring monitors", `${connected}/${expected} sources have delivered a report.`, connected === expected, reportsAvailable, "automations"),

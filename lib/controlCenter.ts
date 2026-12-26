@@ -7,7 +7,10 @@ export const sources = [
     { id: "agent-workflow", name: "Agent workflow", area: "Development", staleHours: 30 },
 ] as const;
 
-// Independently checked resources; do not inflate the five automation connections.
+// Keep retired sources valid for historical reports and publisher compatibility.
+export const dashboardSources = sources.filter(source => source.id !== "deal-watch");
+
+// Independently checked resources; track separately from automation connections.
 export const serviceTargets = [
     { id:"homepage", label:"Zehai", icon:"🌐", href:"https://zehai.dk/" },
     { id:"rankings-page", label:"Games", icon:"🏆", href:"https://zehai.dk/games" },

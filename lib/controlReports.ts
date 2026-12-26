@@ -2,7 +2,7 @@ import { mkdir, readFile, rename, writeFile, unlink } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { publisherConfigured } from "./reportPublisher";
-import { parseReport, sources, serviceHealthSource, type ControlReport, type SourceId } from "./controlCenter";
+import { parseReport, dashboardSources, serviceHealthSource, type ControlReport, type SourceId } from "./controlCenter";
 
 const directory = () => process.env.CONTROL_STORE_DIR || "/home/data/control-center";
 const file = (id: SourceId) => join(directory(), id + ".json");
@@ -20,7 +20,7 @@ async function readReport(id: SourceId): Promise<ControlReport | null> {
 }
 
 export async function listControlReports(): Promise<ControlReport[]> {
-    const rows = await Promise.all(sources.map(source => readReport(source.id)));
+    const rows = await Promise.all(dashboardSources.map(source => readReport(source.id)));
     return rows.filter((row): row is ControlReport => row !== null);
 }
 
@@ -62,7 +62,7 @@ export async function recordPushReceipt(id: SourceId): Promise<void> {
     } finally {await unlink(tmp).catch(()=>undefined);}
 }
 async function pushBridge():Promise<BridgeResult> {
-    const monitorSources = sources.filter(s=>s.id!=="agent-workflow");
+    const monitorSources = dashboardSources.filter(s=>s.id!=="agent-workflow");
     const checks=await Promise.all(monitorSources.map(async s=>{
         try {
             const row=JSON.parse(await readFile(receipt(s.id),"utf8"));
@@ -90,9 +90,9 @@ export function refreshBridge(): Promise<BridgeResult> {
         if (!token || !/^[\w.-]+\/[\w.-]+$/.test(repository)) {
             return { state: "not-configured", checkedAt: null, received: 0 } as BridgeResult;
         }
-        // Only five approved existing monitor sources are read from this repository.
+        // Only active approved monitor sources are read from this repository.
         // The local agent can publish directly using owner-authenticated POST.
-        const monitorSources = sources.filter(source => source.id !== "agent-workflow");
+        const monitorSources = dashboardSources.filter(source => source.id !== "agent-workflow");
         const results = await Promise.allSettled(monitorSources.map(async source => {
             const path = "control-center/" + source.id + ".json";
             const url = "https://api.github.com/repos/" + repository + "/contents/" + path + "?ref=control-center-feed";

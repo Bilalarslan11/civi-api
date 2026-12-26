@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { freshness, isControlOwner, parseReport, sources, serviceHealthStaleHours } from "../../../lib/controlCenter";
+import { freshness, isControlOwner, parseReport, dashboardSources, serviceHealthStaleHours } from "../../../lib/controlCenter";
 import { listControlReports, refreshBridge, saveControlReport, readServiceHealthReport } from "../../../lib/controlReports";
 import { isReportReviewed } from "../../../lib/atlasDecisions";
 import { getGameStatuses } from "../../../lib/gameStatuses";
@@ -48,7 +48,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // A disconnected local workflow is intentionally deferred. Only count it
     // once the owner explicitly publishes a genuine workflow report.
-    const activeSources = sources.filter(source => source.id !== "agent-workflow" || results.some(report => report.sourceId === source.id));
+    const activeSources = dashboardSources.filter(source => source.id !== "agent-workflow" || results.some(report => report.sourceId === source.id));
     const reportSources = await Promise.all(activeSources.map(async source => {
         const report = results.find(item => item.sourceId === source.id);
         return { ...source, report: report || null, freshness: freshness(report, source.staleHours), reviewed: report ? await isReportReviewed(report) : false };

@@ -4,7 +4,7 @@ import { goalPlan, relationshipLinks, triage, reportText, previewText, stateLabe
 const now = "2026-12-20T17:00:00.000Z";
 const entry = (id,kind,title,detail="",linkedTo=null,state="active") => ({id,kind,title,detail,linkedTo,state,createdAt:now,updatedAt:now});
 const monitor=(id,status="ok",freshness="fresh",reviewed=false)=>({id,name:id,area:"Gaming",staleHours:30,report:{sourceId:id,status,summary:"Report",action:status==="action"?"Decide":null,observedAt:now},freshness,reviewed});
-const monitors = ["game-companion","deal-watch","game-rankings","event-watch","portfolio-watch"].map(id=>monitor(id));
+const monitors = ["game-companion","game-rankings","event-watch","portfolio-watch"].map(id=>monitor(id));
 
 test("milestones are derived from real source state and detect missing/blocked data",()=>{
     const goal=entry("g","goals","Reduce manual management");
