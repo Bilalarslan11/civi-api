@@ -7,6 +7,47 @@ import { serviceTargets, serviceHealthStaleHours, type ControlReport } from "../
 import type { AtlasDraft, AtlasEntry, AtlasKind } from "../lib/atlas";
 import styles from "../styles/control.module.css";
 
+
+function CompanionPanel({summary,action}:{summary:string;action?:string|null}) {
+    const [headline,...groups]=summary.trim().split(/\n\s*\n/);
+    const blocks=groups.map(group=>group.split("\n"));
+    const items=blocks.flatMap(([label,...rows])=>label.startsWith("⚔")?rows:[])
+        .map(row=>row.match(/^(\d{1,5}) SP · ([^·]+) · (.+)$/))
+        .filter((m):m is RegExpMatchArray=>m!==null);
+    const max=Math.max(1,...items.map(m=>Number(m[1])));
+    const [focus,setFocus]=useState(0);
+    const selected=items[focus]||items[0];
+    const cards=blocks.filter(([label,...rows])=>!label.startsWith("⚔")||!items.length||items.length!==rows.length);
+    return <div className={styles.companion}>
+        <strong className={styles.lead}>{headline}</strong>
+        <div className={styles.adventure}>
+            <div>
+                {items.length>0&&<section aria-label="Universal spell power" className={styles.comparison}>
+                    <h4>{blocks.find(([title])=>title.startsWith("⚔"))?.[0]}</h4>
+                    {items.map((m,i)=><button type="button" key={i} aria-pressed={selected===m}
+                        onClick={()=>setFocus(i)} className={styles.barChoice}>
+                        <span>{m[2]}</span><b>{m[1]} SP</b>
+                        <i><span style={{width:100*Number(m[1])/max+"%"}}/></i>
+                    </button>)}
+                    <div className={styles.trade} aria-live="polite">{selected?.[3]}</div>
+                </section>}
+                {action&&<div className={styles.nextStep}><b>Next move</b>{action}</div>}
+            </div>
+            <div className={styles.questList}>
+                {cards.map(([title,...lines],i)=><details key={i} open={i===0}>
+                    <summary>{title}</summary>
+                    {lines.map((line,j)=>{
+                        const m=line.match(/^(.+?) · (\d+)\/(\d+)(.*)$/);
+                        return m&&Number(m[3])>0?<div key={j} className={styles.faction}>
+                            <span>{line}</span><progress aria-label={m[1]} value={Number(m[2])} max={Number(m[3])}/>
+                        </div>:<p key={j}>{line}</p>;
+                    })}
+                </details>)}
+            </div>
+        </div>
+    </div>;
+}
+
 type Category = AtlasKind | "automations";
 type Source = MonitorSource;
 interface Dashboard {
@@ -244,6 +285,15 @@ export default function ControlCenter() {
                                 {data?.reportStoreAvailable?sortedSources.map(source=>{
                                     const preview=previewText(source);
                                     const full=reportText(source);
+                                    const report=source.report;
+                                    if(source.id==="game-companion"&&report&&report.status!=="quiet"&&/\n\s*\n/.test(report.summary)){
+                                        return <article key={source.id} className={styles.entry+" "+styles.featuredQuest}>
+                                            <div className={styles.entryTop}><h3>{sourceIcons[source.id]} {sourceNames[source.id]}</h3>
+                                                <span data-state={stateColor(source)} className={styles.badge}>{stateLabel(source)}</span></div>
+                                            <CompanionPanel key={report.observedAt} summary={report.summary} action={report.action}/>
+                                            <div className={styles.entryBottom}><small>{formatDate(report.observedAt)}</small></div>
+                                        </article>;
+                                    }
                                     return <article key={source.id} className={styles.entry}>
                                         <div className={styles.entryTop}><h3>{sourceIcons[source.id]||"🤖"} {sourceNames[source.id]||source.name}</h3><span data-state={stateColor(source)} className={styles.badge}>{stateLabel(source)}</span></div>
                                         {preview&&<p>{preview}</p>}
